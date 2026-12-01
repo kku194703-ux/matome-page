@@ -864,3 +864,70 @@ img {
         transform: none;
     }
 }
+
+
+
+/* ==========================================
+   ECO RENTAL CONTINUOUS SLIDE BANNER
+   横方向に途切れず流れるバナー
+========================================== */
+
+.eco-rental-banner {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    background: #080808;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid rgba(189,150,109,.5);
+    border-bottom: 1px solid rgba(189,150,109,.5);
+}
+
+/* スライド全体 */
+.eco-banner-track {
+    display: flex;
+    width: 200%;
+    animation: ecoBannerMove 35s linear infinite;
+    will-change: transform;
+}
+
+/* 画像1枚分 */
+.eco-banner-item {
+    flex: 0 0 50%;
+    width: 50%;
+    min-width: 0;
+}
+
+/* バナー画像 */
+.eco-banner-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1920 / 550;
+    object-fit: cover;
+}
+
+/* 左方向へ連続移動 */
+@keyframes ecoBannerMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* スマートフォン */
+@media (max-width: 768px) {
+
+    .eco-banner-track {
+        animation-duration: 22s;
+    }
+
+    .eco-banner-item img {
+        aspect-ratio: 1920 / 700;
+        object-fit: cover;
+    }
+
+}
