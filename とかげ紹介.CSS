@@ -702,6 +702,8 @@ img:hover {
         padding: 65px 0;
     }
 
+
+
     .section-inner {
         width: 90%;
         max-width: 100%;
@@ -742,31 +744,22 @@ img:hover {
 
     /* RECOMMEND */
 
-    .menu-section {
-        padding: 65px 0;
-    }
+   /* おすすめ紹介：横並び2枠 */
+.menu-section .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 900px;
+    margin: 35px auto 0;
+}
 
-    .menu-section .menu-grid {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) !important;
-        gap: 25px;
-        width: 100%;
-    }
-
-    .menu-card {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .menu-card > img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 3 / 2;
-    }
-
-    .menu-content {
-        padding: 20px;
-    }
+/* 写真の表示 */
+.menu-card > img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
 
     /* SHOP STORY */
 
