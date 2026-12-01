@@ -1,25 +1,632 @@
 
-<!-- RECOMMEND：スライダー -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>提携店舗のご紹介 | mグロース</title>
+
+<style>
+/* =========================
+   共通設定
+========================= */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: #333;
+    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+    line-height: 1.8;
+    background: #fff;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.section-inner {
+    width: min(1000px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-label {
+    margin: 0 0 10px;
+    color: #a77b32;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+h2 {
+    margin: 0 0 30px;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.section-description {
+    margin: -15px 0 35px;
+    color: #777;
+    font-size: 14px;
+}
+
+/* =========================
+   HEADER
+========================= */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #111;
+    box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+
+.header-inner {
+    width: min(1200px, calc(100% - 40px));
+    min-height: 76px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #fff;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.header-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.header-nav a:hover {
+    color: #d6b77b;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    margin: 6px;
+    background: #fff;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    background:
+        linear-gradient(135deg, #242424, #55504a, #292929);
+    padding: 70px 20px;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.eyebrow {
+    margin-bottom: 20px;
+    color: #dfc18a;
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.5;
+    letter-spacing: 4px;
+}
+
+.hero-description {
+    margin-top: 25px;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   INTRODUCTION
+========================= */
+.intro {
+    background: #faf9f6;
+}
+
+.shop-introduction {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.shop-description-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.shop-description p {
+    margin: 0;
+    white-space: pre-line;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+/* =========================
+   RECOMMEND SLIDER
+========================= */
+.menu-section {
+    background: #fff;
+    overflow: hidden;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    padding: 0 48px;
+}
+
+.menu-slider {
+    overflow: hidden;
+    width: 100%;
+}
+
+.menu-track {
+    display: flex;
+    gap: 24px;
+    transition: transform .6s ease;
+    will-change: transform;
+}
+
+.menu-card {
+    flex: 0 0 calc((100% - 24px) / 2);
+    min-width: 0;
+    overflow: hidden;
+    background: #faf9f6;
+    border-radius: 6px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+}
+
+.menu-card img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.menu-card:hover img {
+    transform: scale(1.04);
+}
+
+.menu-content {
+    padding: 24px 25px 28px;
+}
+
+.menu-number {
+    margin: 0 0 8px;
+    color: #a77b32;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.menu-content h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.menu-content p:last-child {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+}
+
+.slider-button {
+    position: absolute;
+    top: 42%;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: #fff;
+    color: #333;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.slider-button:hover {
+    background: #222;
+    color: #fff;
+}
+
+.slider-prev {
+    left: 0;
+}
+
+.slider-next {
+    right: 0;
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.slider-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+}
+
+.slider-dot.active {
+    background: #a77b32;
+}
+
+/* =========================
+   COLLABORATION
+========================= */
+.offer {
+    background: #f5f3ef;
+}
+
+.offer-inner {
+    width: min(1000px, calc(100% - 40px));
+    margin: auto;
+}
+
+.offer-lead {
+    margin: -15px 0 35px;
+    color: #666;
+    font-size: 14px;
+}
+
+.collaboration-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.collaboration-card {
+    padding: 30px;
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.04);
+}
+
+.offer-caption {
+    margin: 0 0 10px;
+    color: #a77b32;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.collaboration-card h3 {
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+.collaboration-text {
+    margin: 0;
+    white-space: pre-line;
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+.collaboration-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #111;
+}
+
+.collaboration-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-caption {
+    margin: 12px 0 0;
+    color: #777;
+    font-size: 12px;
+}
+
+/* =========================
+   SHOP INFORMATION
+========================= */
+.shop-info {
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+.shop-info table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.shop-info th,
+.shop-info td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #e5e2dc;
+    text-align: left;
+    font-size: 14px;
+}
+
+.shop-info th {
+    width: 180px;
+    color: #80622f;
+    font-weight: 600;
+    background: #faf9f6;
+}
+
+.phone-link {
+    color: #333;
+    text-decoration: none;
+}
+
+.map-button {
+    display: inline-block;
+    padding: 14px 28px;
+    color: #fff;
+    background: #222;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.map-button:hover {
+    background: #a77b32;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+    padding: 40px 20px;
+    color: #fff;
+    background: #171717;
+    text-align: center;
+}
+
+.footer p:first-child {
+    margin: 0 0 8px;
+    color: #d6b77b;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.footer p:last-child {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 768px) {
+    .header-inner {
+        min-height: 68px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .header-nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background: #111;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .header-nav.open {
+        display: flex;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .shop-introduction {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .shop-description-image img {
+        height: auto;
+        max-height: 380px;
+    }
+
+    .slider-container {
+        padding: 0 35px;
+    }
+
+    .menu-card {
+        flex-basis: 100%;
+    }
+
+    .menu-track {
+        gap: 0;
+    }
+
+    .slider-button {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+
+    .collaboration-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .collaboration-card {
+        padding: 23px;
+    }
+
+    .shop-info th,
+    .shop-info td {
+        padding: 13px 10px;
+        font-size: 12px;
+    }
+
+    .shop-info th {
+        width: 95px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .menu-track,
+    .menu-card img {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="header-inner">
+        <a href="#top" class="logo">
+            IWAKI <span>LOCAL GUIDE</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="メニューを開く"
+            aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="header-nav" id="headerNav">
+            <a href="https://kku194703-ux.github.io/matome-page/">TOP</a>
+            <a href="#shop">店舗紹介</a>
+            <a href="#event">イベント</a>
+            <a href="いわき泉.html">PROFILE</a>
+            <a href="douga.html">動画保管</a>
+            <a href="contact.html">お問い合わせ</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+    <div class="hero-content">
+        <p class="eyebrow">OUR PARTNERS</p>
+        <h1>この街で出会う、<br>とっておきの魅力。</h1>
+        <p class="hero-description">
+            お店やサービスとの出会いが、いつもの時間をもっと特別に。
+        </p>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="intro" id="shop">
+    <div class="section-inner">
+        <p class="section-label">INTRODUCTION</p>
+        <h2>このお店の魅力</h2>
+
+        <div class="shop-introduction">
+            <div class="shop-description-image">
+                <img src="とかげの外観.jpg" alt="とかげの店舗写真">
+            </div>
+
+            <div class="shop-description">
+                <p>アメリカン・トイやキャラクター雑貨を中心に、
+幅広いジャンルのアイテムを豊富に取り揃える専門店。店内には、MARVELやディズニープリンセス、ミニオンといった人気キャラクターグッズをはじめ、
+プレイモービルやLEGOなどの玩具、さらにファイヤーキングといったコレクター心をくすぐるアイテムまで、バラエティ豊かな商品がずらりと並びます。
+
+懐かしのキャラクターグッズや、思わず手に取って眺めたくなるユニークなトイ、インテリアとしても楽しめる雑貨など、
+見ているだけでもワクワクするような商品との出会いが魅力。アメリカンカルチャーを感じさせるポップなアイテムから、こだわりのコレクターズアイテムまで、ジャンルを越えた幅広い品揃えが楽しめます。
+お子様が夢中になれるおもちゃから、大人の方が懐かしさを感じるアイテム、ついついコレクションしたくなるキャラクターグッズまで、世代を問わず楽しめるのもこのお店ならでは。家族でのお買い物はもちろん、好きなキャラクターやアメリカン雑貨を探している方にもおすすめです。
+
+店内をゆっくり見て回れば、思いがけないお気に入りに出会えるかもしれません。眺めるだけでも楽しく、訪れるたびに新しい発見が待っている、遊び心いっぱいのお店です。ぜひお気に入りの一点を探しに、気軽に足を運んでみてください。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RECOMMEND：写真スライダー -->
 <section class="menu-section">
     <div class="section-inner">
-
         <p class="section-label">RECOMMEND</p>
         <h2>おすすめのご紹介</h2>
-
         <p class="section-description">
             お店ならではの魅力や、ぜひ知ってほしいおすすめをご紹介します。
         </p>
 
-        <div class="recommend-slider">
+        <div class="slider-container" id="recommendSlider">
+            <button class="slider-button slider-prev"
+                id="sliderPrev" aria-label="前の写真">‹</button>
 
-            <button class="slider-arrow slider-prev"
-                    type="button"
-                    aria-label="前の商品">
-                ‹
-            </button>
-
-            <div class="slider-window">
-                <div class="menu-grid" id="recommendTrack">
+            <div class="menu-slider">
+                <div class="menu-track" id="menuTrack">
 
                     <article class="menu-card">
                         <img src="とかげの3333.png" alt="おすすめ紹介1">
@@ -42,131 +649,284 @@
                 </div>
             </div>
 
-            <button class="slider-arrow slider-next"
-                    type="button"
-                    aria-label="次の商品">
-                ›
-            </button>
+            <button class="slider-button slider-next"
+                id="sliderNext" aria-label="次の写真">›</button>
+        </div>
 
+        <div class="slider-dots" id="sliderDots" aria-label="スライド選択"></div>
+    </div>
+</section>
+
+<!-- COLLABORATION -->
+<section class="offer">
+    <div class="offer-inner">
+        <p class="section-label">SPECIAL COLLABORATION</p>
+        <h2>今回のコラボレーション</h2>
+        <p class="offer-lead">
+            当社のレンタカーをご利用のお客様に、提携店舗をご紹介します。
+        </p>
+
+        <div class="collaboration-grid">
+            <article class="collaboration-card">
+                <p class="offer-caption">COLLABORATION DETAILS</p>
+                <h3>コラボレーション内容</h3>
+                <p class="collaboration-text">当社のレンタカーをご利用のお客様に、提携店舗をご紹介しています。
+
+レンタカーで提携店舗へご来店いただくことで、店舗が提供するサービスや特典をお楽しみいただけます。
+
+今回のコラボレーションを通じて、お客様に新たなお店との出会いをお届けします。</p>
+            </article>
+
+            <article class="collaboration-card">
+                <p class="offer-caption">INTRODUCTION MOVIE</p>
+                <h3>紹介動画</h3>
+
+                <div class="collaboration-video">
+                    <iframe
+                        src="https://www.youtube.com/embed/動画ID"
+                        title="提携店舗の紹介動画"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <p class="video-caption">動画で店舗の魅力をご覧ください。</p>
+            </article>
         </div>
     </div>
 </section>
 
+<!-- SHOP INFORMATION -->
+<section class="shop-info section-inner">
+    <p class="section-label">SHOP INFORMATION</p>
+    <h2>店舗情報</h2>
 
+    <table>
+        <tr>
+            <th>店舗名</th>
+            <td>とかげのしっぽ</td>
+        </tr>
+        <tr>
+            <th>住所</th>
+            <td>福島県いわき市小名浜丹波沼61-1-2アリススクエアC</td>
+        </tr>
+        <tr>
+            <th>営業時間</th>
+            <td>10:00〜20:00</td>
+        </tr>
+        <tr>
+            <th>定休日</th>
+            <td>不定休</td>
+        </tr>
+        <tr>
+            <th>電話番号</th>
+            <td>
+                <a href="tel:0246519689" class="phone-link">
+                    0246-51-9689
+                </a>
+            </td>
+        </tr>
+    </table>
 
+    <a href="https://maps.app.goo.gl/JaLnUBMS9tZNxz766"
+       class="map-button"
+       target="_blank"
+       rel="noopener">
+        Googleマップで場所を確認する ↗
+    </a>
+</section>
 
+<!-- FOOTER -->
+<footer class="footer">
+    <p>PARTNER PROJECT</p>
+    <p>素敵なお店との出会いを、もっと身近に。</p>
+</footer>
 
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+<script>
 document.addEventListener("DOMContentLoaded", function () {
 
-    const track = document.getElementById("recommendTrack");
-    const slider = document.querySelector(".recommend-slider");
-    const nextButton = document.querySelector(".slider-next");
-    const prevButton = document.querySelector(".slider-prev");
+    /* スマホ用ナビゲーション */
+    const menuToggle = document.getElementById("menuToggle");
+    const headerNav = document.getElementById("headerNav");
 
-    if (!track || !slider) return;
-
-    const originals = Array.from(track.children);
-    const total = originals.length;
-
-    if (total < 2) return;
-
-    // 最初のカード群を複製してループを作る
-    originals.forEach(card => {
-        const clone = card.cloneNode(true);
-        clone.setAttribute("aria-hidden", "true");
-        track.appendChild(clone);
+    menuToggle.addEventListener("click", function () {
+        const isOpen = headerNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", isOpen);
     });
 
-    let index = 0;
-    let timer;
-    let isPaused = false;
-
-    function moveSlider() {
-        const card = track.children[0];
-        const gap = parseFloat(getComputedStyle(track).gap) || 0;
-        const step = card.getBoundingClientRect().width + gap;
-
-        track.style.transform =
-            `translateX(-${index * step}px)`;
-    }
-
-    function next() {
-        index++;
-
-        track.style.transition = "transform 700ms ease";
-        moveSlider();
-    }
-
-    function prev() {
-        if (index === 0) {
-            index = total;
-            track.style.transition = "none";
-            moveSlider();
-        }
-
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                index--;
-                track.style.transition = "transform 700ms ease";
-                moveSlider();
-            });
+    headerNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            headerNav.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
         });
-    }
+    });
 
-    track.addEventListener("transitionend", function () {
-        if (index >= total) {
-            index = 0;
-            track.style.transition = "none";
+    /* おすすめスライダー */
+    const track = document.getElementById("menuTrack");
+    const prevButton = document.getElementById("sliderPrev");
+    const nextButton = document.getElementById("sliderNext");
+    const dotsContainer = document.getElementById("sliderDots");
+    const sliderContainer = document.getElementById("recommendSlider");
+
+    const originalCards = Array.from(track.children);
+    const total = originalCards.length;
+
+    if (total > 0) {
+        let currentIndex = 0;
+        let timer = null;
+        let startX = 0;
+        let isDragging = false;
+
+        /* 最初のカード群を複製してループ */
+        originalCards.forEach(function (card) {
+            track.appendChild(card.cloneNode(true));
+        });
+
+        /* ドットを作成 */
+        originalCards.forEach(function (_, index) {
+            const dot = document.createElement("button");
+            dot.className = "slider-dot";
+            dot.type = "button";
+            dot.setAttribute("aria-label", "スライド " + (index + 1));
+
+            dot.addEventListener("click", function () {
+                goToSlide(index);
+                restartTimer();
+            });
+
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = Array.from(dotsContainer.children);
+
+        function getStep() {
+            const card = track.querySelector(".menu-card");
+            const style = window.getComputedStyle(track);
+            const gap = parseFloat(style.columnGap) || 0;
+            return card.getBoundingClientRect().width + gap;
+        }
+
+        function updateDots() {
+            dots.forEach(function (dot, index) {
+                dot.classList.toggle("active", index === currentIndex);
+            });
+        }
+
+        function moveSlider() {
+            track.style.transform =
+                "translateX(-" + (getStep() * currentIndex) + "px)";
+            updateDots();
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            track.style.transition = "transform .6s ease";
             moveSlider();
         }
-    });
 
-    nextButton.addEventListener("click", function () {
-        stopAuto();
-        next();
-        startAuto();
-    });
+        function nextSlide() {
+            currentIndex++;
+            track.style.transition = "transform .6s ease";
+            moveSlider();
 
-    prevButton.addEventListener("click", function () {
-        stopAuto();
-        prev();
-        startAuto();
-    });
-
-    function startAuto() {
-        if (isPaused ||
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            return;
+            if (currentIndex === total) {
+                window.setTimeout(function () {
+                    track.style.transition = "none";
+                    currentIndex = 0;
+                    moveSlider();
+                }, 620);
+            }
         }
 
-        clearInterval(timer);
-        timer = setInterval(next, 4500);
-    }
+        function prevSlide() {
+            if (currentIndex === 0) {
+                track.style.transition = "none";
+                currentIndex = total;
+                moveSlider();
 
-    function stopAuto() {
-        clearInterval(timer);
-    }
-
-    slider.addEventListener("mouseenter", function () {
-        isPaused = true;
-        stopAuto();
-    });
-
-    slider.addEventListener("mouseleave", function () {
-        isPaused = false;
-        startAuto();
-    });
-
-    slider.addEventListener("focusin", stopAuto);
-
-    slider.addEventListener("focusout", function (event) {
-        if (!slider.contains(event.relatedTarget)) {
-            startAuto();
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(function () {
+                        currentIndex = total - 1;
+                        track.style.transition = "transform .6s ease";
+                        moveSlider();
+                    });
+                });
+            } else {
+                currentIndex--;
+                track.style.transition = "transform .6s ease";
+                moveSlider();
+            }
         }
-    });
 
-    window.addEventListener("resize", moveSlider);
+        function startTimer() {
+            stopTimer();
+            timer = window.setInterval(nextSlide, 4500);
+        }
 
-    startAuto();
+        function stopTimer() {
+            if (timer !== null) {
+                window.clearInterval(timer);
+                timer = null;
+            }
+        }
 
+        function restartTimer() {
+            startTimer();
+        }
+
+        nextButton.addEventListener("click", function () {
+            nextSlide();
+            restartTimer();
+        });
+
+        prevButton.addEventListener("click", function () {
+            prevSlide();
+            restartTimer();
+        });
+
+        /* マウスを乗せている間は自動再生を停止 */
+        sliderContainer.addEventListener("mouseenter", stopTimer);
+        sliderContainer.addEventListener("mouseleave", startTimer);
+
+        /* スマホのスワイプ操作 */
+        sliderContainer.addEventListener("touchstart", function (event) {
+            startX = event.touches[0].clientX;
+            isDragging = true;
+            stopTimer();
+        }, { passive: true });
+
+        sliderContainer.addEventListener("touchend", function (event) {
+            if (!isDragging) return;
+
+            const endX = event.changedTouches[0].clientX;
+            const difference = startX - endX;
+
+            if (Math.abs(difference) > 45) {
+                if (difference > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+
+            isDragging = false;
+            startTimer();
+        }, { passive: true });
+
+        /* 画面幅が変わった際に位置を調整 */
+        window.addEventListener("resize", function () {
+            track.style.transition = "none";
+            moveSlider();
+        });
+
+        updateDots();
+        startTimer();
+    }
 });
+</script>
+
+</body>
+</html>
