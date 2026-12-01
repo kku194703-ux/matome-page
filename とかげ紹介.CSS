@@ -249,43 +249,52 @@ h2 {
    RECOMMEND
 ========================= */
 
+
 .menu-section {
     background: #f7f7f5;
-    padding: 85px 0 100px;
+    padding: 75px 24px 85px;
+    text-align: center;
 }
 
+/* カード全体 */
 .menu-section .menu-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 240px));
-    justify-content: center;
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
     width: 100%;
-    margin: 0 auto;
+    max-width: 680px;
+    margin: 35px auto 0;
 }
 
+/* 説明文 */
 .section-description {
     color: #666666;
     font-size: 13px;
-    margin: -8px 0 35px;
+    line-height: 1.8;
+    margin: 12px 0 0;
 }
 
+/* カード */
 .menu-card {
     min-width: 0;
     overflow: hidden;
     background: #ffffff;
     border: 1px solid #e9e6df;
+    text-align: left;
 }
 
+/* 写真を大きく */
 .menu-card > img {
+    display: block;
     width: 100%;
-    height: auto;
     aspect-ratio: 3 / 2;
     object-fit: cover;
     object-position: center;
 }
 
+/* カード内の文字 */
 .menu-content {
-    padding: 22px;
+    padding: 22px 24px 26px;
 }
 
 .menu-number {
@@ -296,16 +305,26 @@ h2 {
 }
 
 .menu-content h3 {
-    font-size: 19px;
+    font-size: 18px;
     line-height: 1.6;
-    margin: 8px 0 10px;
+    margin: 8px 0 12px;
     color: #292929;
 }
 
 .menu-content > p:not(.menu-number):not(.price) {
     color: #666666;
     font-size: 13px;
+    line-height: 1.8;
 }
+
+/* スマートフォン */
+@media (max-width: 600px) {
+    .menu-section .menu-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+    }
+}
+
 
 
 /* =========================
