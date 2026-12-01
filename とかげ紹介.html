@@ -51,3 +51,122 @@
         </div>
     </div>
 </section>
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const track = document.getElementById("recommendTrack");
+    const slider = document.querySelector(".recommend-slider");
+    const nextButton = document.querySelector(".slider-next");
+    const prevButton = document.querySelector(".slider-prev");
+
+    if (!track || !slider) return;
+
+    const originals = Array.from(track.children);
+    const total = originals.length;
+
+    if (total < 2) return;
+
+    // 最初のカード群を複製してループを作る
+    originals.forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+    });
+
+    let index = 0;
+    let timer;
+    let isPaused = false;
+
+    function moveSlider() {
+        const card = track.children[0];
+        const gap = parseFloat(getComputedStyle(track).gap) || 0;
+        const step = card.getBoundingClientRect().width + gap;
+
+        track.style.transform =
+            `translateX(-${index * step}px)`;
+    }
+
+    function next() {
+        index++;
+
+        track.style.transition = "transform 700ms ease";
+        moveSlider();
+    }
+
+    function prev() {
+        if (index === 0) {
+            index = total;
+            track.style.transition = "none";
+            moveSlider();
+        }
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                index--;
+                track.style.transition = "transform 700ms ease";
+                moveSlider();
+            });
+        });
+    }
+
+    track.addEventListener("transitionend", function () {
+        if (index >= total) {
+            index = 0;
+            track.style.transition = "none";
+            moveSlider();
+        }
+    });
+
+    nextButton.addEventListener("click", function () {
+        stopAuto();
+        next();
+        startAuto();
+    });
+
+    prevButton.addEventListener("click", function () {
+        stopAuto();
+        prev();
+        startAuto();
+    });
+
+    function startAuto() {
+        if (isPaused ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+
+        clearInterval(timer);
+        timer = setInterval(next, 4500);
+    }
+
+    function stopAuto() {
+        clearInterval(timer);
+    }
+
+    slider.addEventListener("mouseenter", function () {
+        isPaused = true;
+        stopAuto();
+    });
+
+    slider.addEventListener("mouseleave", function () {
+        isPaused = false;
+        startAuto();
+    });
+
+    slider.addEventListener("focusin", stopAuto);
+
+    slider.addEventListener("focusout", function (event) {
+        if (!slider.contains(event.relatedTarget)) {
+            startAuto();
+        }
+    });
+
+    window.addEventListener("resize", moveSlider);
+
+    startAuto();
+
+});
