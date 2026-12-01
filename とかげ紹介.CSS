@@ -13,7 +13,7 @@ html {
 
 body {
     margin: 0;
-    background: #ffffff;
+    background: #ffffff;F
     color: #333333;
     font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
     line-height: 1.8;
@@ -256,9 +256,11 @@ h2 {
 
 .menu-section .menu-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 240px));
+    justify-content: center;
     gap: 20px;
     width: 100%;
+    margin: 0 auto;
 }
 
 .section-description {
