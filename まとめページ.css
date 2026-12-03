@@ -1165,3 +1165,356 @@ img {
         padding-top: 50px;
     }
 }
+
+
+
+
+/* ==========================================
+   PARTNER LIST - BLACK LUXURY DESIGN
+   大型店舗紹介レイアウト
+========================================== */
+
+/* 全体背景 */
+.partner-section {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 110px 3% 130px;
+    background: #080808;
+    color: #fff;
+}
+
+.partner-inner {
+    width: 100%;
+    max-width: 1750px;
+    margin: 0 auto;
+}
+
+/* 見出し */
+.section-heading {
+    text-align: center;
+    margin-bottom: 75px;
+}
+
+.section-heading .section-label {
+    color: #d6ad68;
+    font-size: 17px;
+    letter-spacing: 7px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    color: #fff;
+    font-family: "Yu Mincho", serif;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 600;
+    letter-spacing: 9px;
+    margin: 0;
+}
+
+.heading-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin: 25px auto;
+    color: #d6ad68;
+}
+
+.heading-line::before,
+.heading-line::after {
+    content: "";
+    width: 100px;
+    height: 2px;
+    background: #d6ad68;
+}
+
+.heading-line span {
+    font-size: 17px;
+}
+
+.section-description {
+    color: #ccc;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+/* 店舗グリッド */
+.partner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    align-items: stretch;
+}
+
+/* 店舗カード */
+.partner-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #111;
+    border: 2px solid #b58a43;
+    border-radius: 5px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.5);
+    transition: transform .35s, box-shadow .35s;
+}
+
+.partner-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 45px rgba(181,138,67,.18);
+}
+
+/* 写真 */
+.partner-image-link {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    overflow: hidden;
+    background: #222;
+}
+
+.partner-image-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.partner-card:hover .partner-image-link img {
+    transform: scale(1.045);
+}
+
+/* 写真カテゴリー */
+.image-label {
+    position: absolute;
+    left: 22px;
+    bottom: 20px;
+    padding: 9px 19px;
+    background: #d6ad68;
+    color: #111;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* 店舗情報 */
+.partner-content {
+    padding: 35px 38px 38px;
+    background: linear-gradient(180deg, #171717, #0b0b0b);
+}
+
+.partner-category {
+    color: #d6ad68;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin: 0 0 10px;
+}
+
+.partner-content h3 {
+    color: #fff;
+    font-family: "Yu Mincho", serif;
+    font-size: clamp(28px, 2.3vw, 36px);
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 0 0 22px;
+    line-height: 1.5;
+}
+
+/* 紹介文 */
+.partner-description {
+    min-height: 125px;
+    color: #dedede;
+    font-size: 16px;
+    line-height: 2.15;
+    margin: 0 0 25px;
+}
+
+/* 所在地・特典 */
+.partner-info {
+    padding: 19px 0;
+    border-top: 1px solid #6d542e;
+    border-bottom: 1px solid #6d542e;
+}
+
+.partner-info p {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    color: #eee;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 7px 0;
+}
+
+.partner-info span {
+    flex: 0 0 115px;
+    color: #d6ad68;
+    font-weight: 700;
+}
+
+.partner-info b {
+    color: #f2cd80;
+}
+
+/* 詳細ボタン */
+.detail-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 27px;
+    padding: 19px 24px;
+    border: 2px solid #c59b55;
+    background: transparent;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.detail-button span {
+    color: #e1bd78;
+    font-size: 27px;
+}
+
+.detail-button:hover {
+    background: #c59b55;
+    color: #111;
+}
+
+.detail-button:hover span {
+    color: #111;
+}
+
+/* 下部の全店舗一覧も黒に統一 */
+.shop-name-list {
+    margin-top: 110px;
+    padding: 75px 35px 0;
+    border-top: 1px solid #70572f;
+    background: #080808;
+}
+
+.shop-list-heading h2 {
+    color: #fff;
+    font-size: 38px;
+}
+
+.shop-list-heading .section-label {
+    color: #d6ad68;
+}
+
+.shop-list-heading > p:last-child {
+    color: #bbb;
+    font-size: 15px;
+}
+
+.shop-list {
+    border-top: 1px solid #4d402b;
+}
+
+.shop-list li {
+    border-bottom: 1px solid #4d402b;
+}
+
+.shop-list li a {
+    padding: 24px 25px;
+}
+
+.shop-number,
+.shop-arrow {
+    color: #d6ad68;
+}
+
+.shop-name {
+    color: #fff;
+    font-size: 17px;
+}
+
+.shop-list li a:hover {
+    background: #1b1812;
+}
+
+/* タブレット */
+@media (max-width: 900px) {
+    .partner-section {
+        padding: 80px 3%;
+    }
+
+    .partner-grid {
+        gap: 22px;
+    }
+
+    .partner-content {
+        padding: 25px;
+    }
+
+    .partner-description {
+        font-size: 14px;
+    }
+
+    .partner-info p {
+        font-size: 13px;
+    }
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+    .partner-section {
+        padding: 65px 4% 80px;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+        letter-spacing: 4px;
+    }
+
+    .section-description {
+        font-size: 13px;
+    }
+
+    .partner-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .partner-image-link {
+        aspect-ratio: 3 / 2;
+    }
+
+    .partner-content {
+        padding: 25px 20px;
+    }
+
+    .partner-content h3 {
+        font-size: 27px;
+    }
+
+    .partner-description {
+        min-height: 0;
+        font-size: 14px;
+    }
+
+    .partner-info span {
+        flex-basis: 90px;
+    }
+
+    .detail-button {
+        padding: 16px;
+        font-size: 14px;
+    }
+
+    .shop-name-list {
+        padding: 50px 10px 0;
+        margin-top: 65px;
+    }
+
+    .shop-list-heading h2 {
+        font-size: 28px;
+    }
+}
