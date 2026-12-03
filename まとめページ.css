@@ -2007,3 +2007,116 @@ body {
         margin: 0 auto !important;
     }
 }
+
+
+/* ==========================================
+   SIDEBAR 独立パネルデザイン
+========================================== */
+
+.partner-sidebar {
+    background: transparent !important;
+}
+
+/* サイドバー各パネル */
+.partner-sidebar-box {
+    background: linear-gradient(
+        145deg,
+        #171717 0%,
+        #080808 100%
+    ) !important;
+
+    border: 1px solid #a9854c !important;
+    border-radius: 5px !important;
+
+    padding: 30px 25px !important;
+    margin-bottom: 28px !important;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.35),
+        0 0 15px rgba(180,140,75,.08) !important;
+
+    position: relative;
+}
+
+/* 左側のゴールドライン */
+.partner-sidebar-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        #f0d294,
+        #a77b3e,
+        #f0d294
+    );
+}
+
+/* 見出し */
+.partner-sidebar-title {
+    color: #fff !important;
+    font-family: "Yu Mincho", serif;
+    font-size: 25px !important;
+    letter-spacing: 2px;
+}
+
+/* 英字ラベル */
+.partner-sidebar-label {
+    color: #d7b474 !important;
+    letter-spacing: 4px;
+}
+
+/* メニュー */
+.partner-sidebar-links li {
+    border-top: 1px solid #39332a !important;
+}
+
+.partner-sidebar-links a {
+    color: #eee !important;
+    padding: 18px 3px !important;
+    transition: .3s ease;
+}
+
+.partner-sidebar-links a:hover {
+    color: #e8c17d !important;
+    background: rgba(198,157,91,.08);
+    padding-left: 12px !important;
+}
+
+/* 矢印 */
+.partner-sidebar-links a span {
+    color: #d5ae6e !important;
+}
+
+/* 問い合わせボタン */
+.partner-sidebar-button {
+    background: linear-gradient(
+        110deg,
+        #987342,
+        #e0bf83,
+        #987342
+    ) !important;
+
+    color: #111 !important;
+    padding: 18px 12px !important;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.partner-sidebar-button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-3px);
+}
+
+/* PCでは独立した右側パネル */
+@media (min-width: 1100px) {
+    .partner-sidebar {
+        right: 25px;
+        width: 280px;
+    }
+}
+
+
