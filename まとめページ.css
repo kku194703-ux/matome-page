@@ -1678,3 +1678,39 @@ img {
     }
 }
 
+
+
+
+
+/* PARTNER BANNER 背景色を強制変更 */
+
+body .partner-banner {
+    background: linear-gradient(
+        120deg,
+        #76501f 0%,
+        #b58a43 30%,
+        #e2c27e 55%,
+        #b58a43 80%,
+        #76501f 100%
+    ) !important;
+
+    background-color: #b58a43 !important;
+
+    border-top: 2px solid #e4c78e !important;
+    border-bottom: 2px solid #d0a65e !important;
+}
+
+/* 見出し */
+body .partner-banner h2 {
+    color: #ffffff !important;
+}
+
+/* 説明文 */
+body .partner-banner p {
+    color: #24190c !important;
+}
+
+/* 英字 */
+body .partner-banner .section-label {
+    color: #24190c !important;
+}
