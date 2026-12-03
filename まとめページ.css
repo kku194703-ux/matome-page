@@ -931,3 +931,237 @@ img {
     }
 
 }
+
+
+
+
+
+
+/* ==========================================
+   PARTNER LIST 大型リニューアル
+   提携店舗一覧を大きく・見やすくする
+========================================== */
+
+/* セクション全体 */
+.partner-section {
+    width: 94%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 110px 0 120px;
+}
+
+/* 見出し */
+.section-heading {
+    margin-bottom: 65px;
+}
+
+.section-heading .section-label {
+    font-size: 15px;
+    letter-spacing: 4px;
+    color: #a77b32;
+}
+
+.section-heading h2 {
+    font-size: clamp(38px, 4vw, 50px);
+    letter-spacing: 5px;
+    margin: 10px 0;
+}
+
+.section-description {
+    font-size: 16px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+/* 店舗カードを大型化 */
+.partner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px;
+}
+
+/* カード */
+.partner-card {
+    border: 1px solid #e4dfd5;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.045);
+}
+
+/* 写真を大きく */
+.partner-image-link {
+    height: 340px;
+}
+
+/* 写真のカテゴリー表示 */
+.image-label {
+    bottom: 20px;
+    left: 20px;
+    padding: 9px 17px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* カード内部 */
+.partner-content {
+    padding: 35px 38px 38px;
+}
+
+/* 店舗カテゴリー */
+.partner-category {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* 店舗名 */
+.partner-content h3 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+/* 店舗紹介文 */
+.partner-description {
+    min-height: 110px;
+    font-size: 15px;
+    line-height: 2.2;
+    margin-bottom: 28px;
+}
+
+/* 所在地・特典 */
+.partner-info {
+    padding: 20px 0;
+}
+
+.partner-info p {
+    font-size: 14px;
+    gap: 18px;
+    margin: 9px 0;
+    line-height: 1.9;
+}
+
+.partner-info span {
+    flex-basis: 110px;
+    flex-shrink: 0;
+}
+
+/* 詳細ボタン */
+.detail-button {
+    margin-top: 28px;
+    padding: 19px 24px;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.detail-button span {
+    font-size: 23px;
+}
+
+/* 下部の提携店舗一覧 */
+.shop-name-list {
+    margin-top: 110px;
+    padding-top: 80px;
+}
+
+.shop-list-heading h2 {
+    font-size: 38px;
+}
+
+.shop-list-heading > p:last-child {
+    font-size: 15px;
+}
+
+.shop-list li a {
+    padding: 25px 24px;
+}
+
+.shop-number {
+    font-size: 15px;
+}
+
+.shop-name {
+    font-size: 17px;
+}
+
+.shop-arrow {
+    font-size: 24px;
+}
+
+/* タブレット */
+@media (max-width: 900px) {
+    .partner-section {
+        width: 92%;
+    }
+
+    .partner-grid {
+        gap: 25px;
+    }
+
+    .partner-image-link {
+        height: 260px;
+    }
+
+    .partner-content {
+        padding: 25px;
+    }
+
+    .partner-content h3 {
+        font-size: 25px;
+    }
+
+    .partner-description {
+        font-size: 14px;
+    }
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+    .partner-section {
+        width: 92%;
+        padding: 70px 0 80px;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .section-description {
+        font-size: 13px;
+    }
+
+    .partner-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .partner-image-link {
+        height: auto;
+        aspect-ratio: 3 / 2;
+    }
+
+    .partner-content {
+        padding: 25px 22px 28px;
+    }
+
+    .partner-content h3 {
+        font-size: 25px;
+    }
+
+    .partner-description {
+        font-size: 14px;
+        min-height: 0;
+    }
+
+    .partner-info p {
+        font-size: 13px;
+    }
+
+    .detail-button {
+        padding: 17px;
+    }
+
+    .shop-name-list {
+        margin-top: 70px;
+        padding-top: 50px;
+    }
+}
