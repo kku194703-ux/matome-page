@@ -2120,3 +2120,46 @@ body {
 }
 
 
+
+
+
+
+/* =========================
+   サイドバー全体の背景を黒にする
+========================= */
+.partner-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 243px;
+    height: 100vh;
+
+    background: #080808;
+    padding: 40px 18px;
+
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 999;
+
+    border-left: 1px solid #b99a60;
+}
+
+/* サイドバー内の各パネル */
+.partner-sidebar-box {
+    background: linear-gradient(145deg, #191919, #080808);
+    border: 1px solid #b99a60;
+    border-radius: 3px;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.45);
+    margin-bottom: 20px;
+}
+
+/* サイドバー内の文字 */
+.partner-sidebar,
+.partner-sidebar * {
+    color: #fff;
+}
+
+/* リンクの矢印 */
+.partner-sidebar a {
+    color: #d9b56e;
+}
