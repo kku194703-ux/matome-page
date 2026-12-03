@@ -1714,3 +1714,44 @@ body .partner-banner p {
 body .partner-banner .section-label {
     color: #24190c !important;
 }
+
+
+
+
+/* ==========================================
+   レンタカースライダー 横幅拡大
+========================================== */
+
+.eco-rental-banner {
+    width: 100% !important;
+    height: 380px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.eco-banner-track {
+    display: flex !important;
+    width: 200% !important;
+    height: 100% !important;
+}
+
+.eco-banner-item {
+    flex: 0 0 50% !important;
+    width: 50% !important;
+    height: 100% !important;
+}
+
+.eco-banner-item img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    aspect-ratio: auto !important;
+}
+
+@media (max-width: 768px) {
+    .eco-rental-banner {
+        height: 220px !important;
+    }
+}
