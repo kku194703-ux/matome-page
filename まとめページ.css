@@ -1605,3 +1605,46 @@ img {
 
 
 }
+
+
+/* ==========================================
+   ECO RENTAL SLIDE BANNER
+   高さをコンパクトに調整
+========================================== */
+
+.eco-rental-banner {
+    width: 100%;
+    height: 230px !important;
+    overflow: hidden;
+    background: #080808;
+    padding: 0 !important;
+}
+
+.eco-banner-track {
+    display: flex;
+    width: 200%;
+    height: 100%;
+}
+
+.eco-banner-item {
+    flex: 0 0 50%;
+    width: 50%;
+    height: 100%;
+    min-width: 0;
+}
+
+.eco-banner-item img {
+    display: block;
+    width: 100%;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+}
+
+/* スマートフォン */
+@media (max-width: 768px) {
+    .eco-rental-banner {
+        height: 125px !important;
+    }
+}
+
