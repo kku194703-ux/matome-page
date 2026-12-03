@@ -1522,4 +1522,86 @@ img {
         transition-duration: .01ms !important;
     }
 
+
+   
+/* ==========================================
+   PARTNER BANNER
+   GOLD PREMIUM DESIGN
+========================================== */
+
+.partner-banner {
+    position: relative;
+    width: 100%;
+    min-height: 240px !important;
+    padding: 55px 25px !important;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background: linear-gradient(
+        115deg,
+        #745125 0%,
+        #b68b48 25%,
+        #e0bf7e 50%,
+        #b68b48 75%,
+        #745125 100%
+    ) !important;
+
+    border-top: 2px solid #e8cb91;
+    border-bottom: 3px solid #16120c;
+
+    box-shadow:
+        inset 0 3px 15px rgba(255,255,255,.15),
+        0 8px 25px rgba(0,0,0,.3);
+}
+
+/* 英字 */
+.partner-banner .section-label {
+    color: #24190c !important;
+    font-size: 13px !important;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+/* メインタイトル */
+.partner-banner h2 {
+    color: #ffffff !important;
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+    font-size: clamp(32px, 4vw, 52px) !important;
+    font-weight: 800 !important;
+    letter-spacing: 5px !important;
+    line-height: 1.6 !important;
+
+    text-shadow:
+        0 3px 7px rgba(0,0,0,.45);
+}
+
+/* 説明文 */
+.partner-banner > p:last-child {
+    color: #24190c !important;
+    font-size: 15px !important;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 2;
+    margin-top: 15px !important;
+}
+
+/* スマホ */
+@media (max-width: 600px) {
+    .partner-banner {
+        min-height: 190px !important;
+        padding: 40px 15px !important;
+    }
+
+    .partner-banner h2 {
+        font-size: 27px !important;
+        letter-spacing: 2px !important;
+    }
+}
+
+
 }
