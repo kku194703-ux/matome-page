@@ -1,9 +1,9 @@
 
 @charset "UTF-8";
 
-/* ========================================
-   BASIC
-======================================== */
+/* ==========================================
+   01. BASIC
+========================================== */
 
 * {
     box-sizing: border-box;
@@ -15,10 +15,11 @@ html {
 
 body {
     margin: 0;
-    background: #ffffff;
-    color: #333333;
+    background: #080808;
+    color: #eeeeee;
     font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
     line-height: 1.8;
+    overflow-x: hidden;
 }
 
 a {
@@ -28,20 +29,27 @@ a {
 
 img {
     display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    max-width: 100%;
+}
+
+:root {
+    --black: #080808;
+    --black-light: #151515;
+    --gold: #d6ad68;
+    --gold-dark: #987342;
+    --white: #ffffff;
+    --text: #dedede;
 }
 
 
-/* ========================================
-   HEADER
-======================================== */
+/* ==========================================
+   02. HEADER
+========================================== */
 
 .site-header {
     width: 100%;
     background: #111111;
-    border-bottom: 1px solid #333333;
+    border-bottom: 1px solid #80612f;
     position: sticky;
     top: 0;
     z-index: 9999;
@@ -49,10 +57,10 @@ img {
 
 .header-inner {
     width: 100%;
-    max-width: 1200px;
-    min-height: 66px;
+    max-width: 1500px;
+    min-height: 72px;
     margin: 0 auto;
-    padding: 10px 5%;
+    padding: 10px 4%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -62,7 +70,7 @@ img {
     display: block;
     flex-shrink: 0;
     color: #ffffff;
-    font-size: 21px;
+    font-size: 23px;
     font-weight: bold;
     letter-spacing: 3px;
 }
@@ -77,190 +85,19 @@ img {
 .header-nav {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 30px;
 }
-
-
-
-/* ==========================================
-   PARTNER LIST
-   ブラック × ゴールド 強調デザイン
-========================================== */
-
-.partner-section {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 110px 3% 130px;
-    background: #050505 !important;
-    color: #fff;
-}
-
-.partner-inner {
-    width: 100%;
-    max-width: 1750px;
-    margin: 0 auto;
-}
-
-/* 見出し部分をくっきり */
-.partner-section .section-heading {
-    background: #111111;
-    border-top: 3px solid #c49a52;
-    border-bottom: 1px solid #80612f;
-    padding: 65px 20px;
-    margin-bottom: 65px;
-    text-align: center;
-}
-
-.partner-section .section-label {
-    color: #e0b966;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 6px;
-    margin-bottom: 18px;
-}
-
-.partner-section .section-heading h2 {
-    color: #fff;
-    font-size: clamp(42px, 5vw, 65px);
-    letter-spacing: 8px;
-    font-weight: 700;
-    margin: 0;
-}
-
-.partner-section .heading-line {
-    color: #e0b966;
-    margin: 25px auto;
-}
-
-.partner-section .heading-line::before,
-.partner-section .heading-line::after {
-    content: "";
-    width: 110px;
-    height: 2px;
-    background: #c49a52;
-}
-
-.partner-section .section-description {
-    color: #eeeeee;
-    font-size: 17px;
-    line-height: 2;
-    letter-spacing: 1px;
-}
-
-/* 店舗カード */
-.partner-section .partner-card {
-    background: #141414;
-    border: 2px solid #bd9149;
-    box-shadow: 0 12px 35px rgba(0,0,0,.6);
-}
-
-/* 写真 */
-.partner-section .partner-image-link {
-    aspect-ratio: 16 / 9;
-    height: auto;
-    overflow: hidden;
-}
-
-.partner-section .partner-image-link img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* 店舗紹介 */
-.partner-section .partner-content {
-    background: #141414;
-    padding: 38px;
-}
-
-.partner-section .partner-category {
-    color: #e0b966;
-    font-size: 16px;
-}
-
-.partner-section .partner-content h3 {
-    color: #fff;
-    font-size: clamp(29px, 2.5vw, 38px);
-    margin-bottom: 22px;
-}
-
-.partner-section .partner-description {
-    color: #e1e1e1;
-    font-size: 16px;
-    line-height: 2.2;
-}
-
-/* 店舗情報 */
-.partner-section .partner-info {
-    border-top: 1px solid #80612f;
-    border-bottom: 1px solid #80612f;
-}
-
-.partner-section .partner-info span {
-    color: #e0b966;
-}
-
-.partner-section .partner-info p {
-    color: #fff;
-    font-size: 15px;
-}
-
-/* 特典 */
-.partner-section .partner-info b {
-    color: #f1cc7c;
-}
-
-/* 詳細ボタン */
-.partner-section .detail-button {
-    border: 2px solid #c49a52;
-    color: #fff;
-    background: #0a0a0a;
-    padding: 20px 25px;
-    font-size: 16px;
-}
-
-.partner-section .detail-button span {
-    color: #e0b966;
-}
-
-.partner-section .detail-button:hover {
-    background: #c49a52;
-    color: #080808;
-}
-
-/* スマホ */
-@media (max-width: 600px) {
-    .partner-section {
-        padding: 60px 4% 80px;
-    }
-
-    .partner-section .section-heading {
-        padding: 45px 15px;
-        margin-bottom: 40px;
-    }
-
-    .partner-section .section-heading h2 {
-        font-size: 32px;
-        letter-spacing: 4px;
-    }
-
-    .partner-section .partner-content {
-        padding: 23px 20px;
-    }
-}
-
 
 .header-nav a {
     color: #ffffff;
-    font-size: 13px;
+    font-size: 14px;
     letter-spacing: 1.5px;
     white-space: nowrap;
-    transition: opacity 0.3s;
+    transition: opacity .3s;
 }
 
 .header-nav a:hover {
-    opacity: 0.65;
+    opacity: .6;
 }
 
 .menu-toggle {
@@ -268,13 +105,14 @@ img {
 }
 
 
-/* ========================================
-   HERO
-======================================== */
+/* ==========================================
+   03. HERO
+   メインタイトル大型化
+========================================== */
 
 .hero {
     width: 100%;
-    min-height: 390px;
+    min-height: 440px;
     padding: 75px 20px;
     display: flex;
     flex-direction: column;
@@ -282,95 +120,121 @@ img {
     justify-content: center;
     text-align: center;
     overflow: hidden;
+    position: relative;
+
     background: linear-gradient(
         105deg,
         #111111 0%,
         #252725 55%,
         #806849 100%
     );
+
     color: #ffffff;
 }
+
+/* OUR PARTNERS */
 
 .hero .lead,
 .hero .hero-label {
-    margin: 0 0 24px;
-    color: #d6ad68;
-    font-size: 14px;
+    margin: 0 0 22px;
+    color: #e0b66e;
+    font-size: 17px;
     font-weight: 800;
-    letter-spacing: 0.5em;
+    letter-spacing: .55em;
     opacity: 0;
-    animation: fadeUp 0.8s ease 0.2s forwards;
+    animation: fadeUp .8s ease .2s forwards;
 }
+
+/* メインタイトル */
 
 .hero h1 {
     display: inline-block;
-    margin: 8px 0 24px;
-    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-    font-size: clamp(48px, 6vw, 68px);
+    max-width: 100%;
+    margin: 5px 0 30px;
+
+    font-family:
+        "游明朝",
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        "Noto Serif JP",
+        serif;
+
+    font-size: clamp(60px, 8vw, 100px);
     font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.5;
+    letter-spacing: .10em;
+    line-height: 1.35;
+
     color: #ffffff;
     background: none;
     -webkit-text-fill-color: #ffffff;
-    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+
+    text-shadow:
+        0 3px 12px rgba(0,0,0,.35),
+        0 0 25px rgba(220,174,91,.2);
+
     opacity: 0;
-    animation: fadeUp 1s ease 0.4s forwards;
+    animation: fadeUp 1s ease .4s forwards;
 }
+
+/* 装飾ライン */
 
 .hero .heading-decoration {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    margin: 0 auto 24px;
+    gap: 18px;
+    margin: 0 auto 25px;
 }
 
 .hero .heading-decoration span:not(.decoration-diamond) {
     display: block;
-    width: 55px;
-    height: 1px;
+    width: 85px;
+    height: 2px;
     background: #d6ad68;
 }
 
 .hero .decoration-diamond {
-    color: #d6ad68;
-    font-size: 12px;
+    color: #e0b66e;
+    font-size: 16px;
 }
+
+/* 日本語キャッチコピー */
 
 .hero .hero-description,
 .hero .description {
     margin: 0;
     color: #ffffff;
     -webkit-text-fill-color: #ffffff;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .18em;
     line-height: 2;
     opacity: 0;
-    animation: fadeUp 1s ease 0.8s forwards;
+    animation: fadeUp 1s ease .8s forwards;
 }
+
+/* 英語サブコピー */
 
 .hero .hero-sub {
     margin: 10px 0 0;
     color: #d8d5cf;
     -webkit-text-fill-color: #d8d5cf;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
-    letter-spacing: 1.5px;
+    letter-spacing: 2px;
     opacity: 0;
     animation: fadeUp 1s ease 1s forwards;
 }
 
 
-/* ========================================
-   ANIMATION
-======================================== */
+/* ==========================================
+   04. ANIMATION
+========================================== */
 
 @keyframes fadeUp {
     from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(20px);
     }
 
     to {
@@ -379,262 +243,450 @@ img {
     }
 }
 
+@keyframes bigTitleIn {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.94);
+        filter: blur(5px);
+    }
 
-/* ========================================
-   PARTNER SECTION
-======================================== */
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes goldSweep {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+
+/* ==========================================
+   05. PARTNER SECTION
+   ブラック × ゴールド
+========================================== */
 
 .partner-section {
-    width: 88%;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 85px 0 100px;
-}
-
-.section-heading {
-    margin-bottom: 42px;
-    text-align: center;
-}
-
-.section-heading .section-label {
-    margin-bottom: 8px;
-}
-
-.section-heading h2 {
+    position: relative;
+    width: 100%;
+    max-width: none;
     margin: 0;
-    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-    font-size: 30px;
-    font-weight: 500;
+    padding: 100px 3% 120px;
+    background: #080808;
+    color: #ffffff;
+}
+
+.partner-inner {
+    width: 100%;
+    max-width: 1750px;
+    margin: 0 auto;
+}
+
+/* セクション見出し */
+
+.partner-section .section-heading {
+    position: relative;
+    isolation: isolate;
+    min-height: 330px;
+    padding: 65px 20px;
+    margin-bottom: 75px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background: linear-gradient(
+        115deg,
+        #050505 0%,
+        #17130d 45%,
+        #594324 100%
+    );
+
+    border-top: 2px solid #d6ad68;
+    border-bottom: 2px solid #d6ad68;
+    overflow: hidden;
+}
+
+/* 背景の光 */
+
+.partner-section .section-heading::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        110deg,
+        transparent 35%,
+        rgba(255,220,150,.13) 50%,
+        transparent 65%
+    );
+
+    animation: goldSweep 7s ease-in-out infinite;
+}
+
+/* 英字ラベル */
+
+.partner-section .section-heading .section-label {
+    margin: 0 0 20px;
+    color: #e8bf70;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 8px;
+}
+
+/* 日本語タイトル */
+
+.partner-section .section-heading h2 {
+    margin: 0;
+
+    font-family:
+        "游明朝",
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        "Noto Serif JP",
+        serif;
+
+    font-size: clamp(48px, 6vw, 76px);
+    font-weight: 700;
+    letter-spacing: 9px;
+    line-height: 1.4;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 3px 15px rgba(0,0,0,.7),
+        0 0 25px rgba(220,175,95,.3);
+
+    animation: bigTitleIn 1.2s ease both;
+}
+
+/* 飾りライン */
+
+.partner-section .heading-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 27px auto;
+    color: #e1b55e;
+}
+
+.partner-section .heading-line::before,
+.partner-section .heading-line::after {
+    content: "";
+    width: 110px;
+    height: 2px;
+    background: #e1b55e;
+}
+
+/* 説明文 */
+
+.partner-section .section-description {
+    margin: 15px 0 0;
+    color: #eeeeee;
+    font-size: 17px;
+    line-height: 2.1;
     letter-spacing: 2px;
 }
 
-.section-description {
-    margin: 12px 0 0;
-    color: #777777;
-    font-size: 14px;
-}
 
-
-/* ========================================
-   PARTNER CARD GRID
-======================================== */
+/* ==========================================
+   06. PARTNER GRID
+========================================== */
 
 .partner-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 34px;
+    gap: 38px;
     align-items: stretch;
 }
+
+
+/* ==========================================
+   07. PARTNER CARD
+========================================== */
 
 .partner-card {
     min-width: 0;
     overflow: hidden;
-    background: #ffffff;
-    border: 1px solid #e9e5dd;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    background: #111111;
+    border: 1px solid #bd9149;
+    border-radius: 4px;
+
+    box-shadow: 0 12px 35px rgba(0,0,0,.5);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
 }
 
 .partner-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(181,138,67,.18);
 }
 
 
-/* ========================================
-   CARD IMAGE
-======================================== */
+/* ==========================================
+   08. CARD IMAGE
+========================================== */
 
 .partner-image-link {
     display: block;
     position: relative;
-    height: 250px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    background: #f0eee9;
+    background: #222222;
 }
 
 .partner-image-link img {
-    transition: transform 0.5s ease;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: transform .6s ease;
 }
 
 .partner-card:hover .partner-image-link img {
-    transform: scale(1.04);
+    transform: scale(1.045);
 }
+
+/* 写真のカテゴリー */
 
 .image-label {
     position: absolute;
-    bottom: 14px;
-    left: 14px;
-    padding: 5px 12px;
-    background: #ffffff;
-    color: #a77b32;
-    font-size: 10px;
+    left: 20px;
+    bottom: 18px;
+
+    padding: 8px 17px;
+
+    background: #d6ad68;
+    color: #111111;
+
+    font-size: 12px;
+    font-weight: 800;
     letter-spacing: 2px;
 }
 
 
-/* ========================================
-   CARD CONTENT
-======================================== */
+/* ==========================================
+   09. CARD CONTENT
+========================================== */
 
 .partner-content {
-    padding: 25px 27px 28px;
+    padding: 32px 35px 35px;
+
+    background: linear-gradient(
+        180deg,
+        #191919,
+        #0b0b0b
+    );
 }
+
+/* カテゴリー */
 
 .partner-category {
-    margin: 0 0 6px;
-    color: #a77b32;
-    font-size: 12px;
-    letter-spacing: 1px;
+    margin: 0 0 10px;
+    color: #d6ad68;
+    font-size: 14px;
+    letter-spacing: 2px;
 }
 
+/* 店舗名 */
+
 .partner-content h3 {
-    margin: 0 0 14px;
-    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-    font-size: 23px;
-    font-weight: 500;
+    margin: 0 0 20px;
+
+    font-family:
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        serif;
+
+    color: #ffffff;
+    font-size: clamp(25px, 2.2vw, 34px);
+    font-weight: 600;
+    letter-spacing: 1.5px;
     line-height: 1.5;
 }
 
+/* 紹介文 */
+
 .partner-description {
-    min-height: 78px;
-    margin: 0 0 22px;
-    color: #666666;
-    font-size: 13px;
-    line-height: 2;
+    min-height: 105px;
+    margin: 0 0 25px;
+
+    color: #dedede;
+    font-size: 15px;
+    line-height: 2.15;
 }
 
 
-/* ========================================
-   SHOP INFORMATION
-======================================== */
+/* ==========================================
+   10. SHOP INFORMATION
+========================================== */
 
 .partner-info {
-    padding: 15px 0;
-    border-top: 1px solid #eeeeee;
-    border-bottom: 1px solid #eeeeee;
+    padding: 18px 0;
+    border-top: 1px solid #70572f;
+    border-bottom: 1px solid #70572f;
 }
 
 .partner-info p {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    margin: 4px 0;
-    font-size: 12px;
+    gap: 18px;
+
+    margin: 8px 0;
+
+    color: #eeeeee;
+    font-size: 14px;
+    line-height: 1.9;
     overflow-wrap: anywhere;
 }
 
 .partner-info span {
-    flex: 0 0 95px;
-    color: #a77b32;
+    flex: 0 0 105px;
+    color: #d6ad68;
+    font-weight: 700;
+}
+
+.partner-info b {
+    color: #f2cd80;
 }
 
 
-/* ========================================
-   DETAIL BUTTON
-======================================== */
+/* ==========================================
+   11. DETAIL BUTTON
+========================================== */
 
 .detail-button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 22px;
-    padding: 13px 17px;
-    border: 1px solid #a77b32;
-    color: #8e6729;
-    font-size: 13px;
-    letter-spacing: 1px;
-    transition: background 0.3s ease, color 0.3s ease;
+
+    margin-top: 25px;
+    padding: 18px 23px;
+
+    border: 2px solid #c59b55;
+    background: #090909;
+
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    transition: .3s ease;
 }
 
 .detail-button span {
-    font-size: 18px;
-    transition: transform 0.3s ease;
+    color: #e1bd78;
+    font-size: 24px;
+    transition: transform .3s ease;
 }
 
 .detail-button:hover {
-    background: #a77b32;
-    color: #ffffff;
+    background: #c59b55;
+    color: #111111;
 }
 
 .detail-button:hover span {
-    transform: translateX(4px);
+    color: #111111;
+    transform: translateX(5px);
 }
 
 
-/* ========================================
-   ALL SHOP NAMES
-======================================== */
+/* ==========================================
+   12. ALL SHOP NAMES
+========================================== */
 
 .shop-name-list {
-    margin-top: 80px;
-    padding-top: 55px;
-    border-top: 1px solid #e9e5dd;
+    margin-top: 100px;
+    padding: 70px 30px 0;
+    border-top: 1px solid #70572f;
 }
 
 .shop-list-heading {
-    margin-bottom: 28px;
+    margin-bottom: 30px;
     text-align: center;
 }
 
 .shop-list-heading .section-label {
-    margin-bottom: 8px;
+    color: #d6ad68;
+    font-size: 14px;
+    letter-spacing: 5px;
 }
 
 .shop-list-heading h2 {
     margin: 0;
-    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-    font-size: 28px;
+    color: #ffffff;
+
+    font-family: "Yu Mincho", serif;
+    font-size: 36px;
     font-weight: 500;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
 }
 
 .shop-list-heading > p:last-child {
-    margin: 10px 0 0;
-    color: #777777;
-    font-size: 13px;
+    margin: 12px 0 0;
+    color: #bbbbbb;
+    font-size: 14px;
 }
 
 .shop-list {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid #e9e5dd;
+    border-top: 1px solid #4d402b;
 }
 
 .shop-list li {
-    border-bottom: 1px solid #e9e5dd;
+    border-bottom: 1px solid #4d402b;
 }
 
 .shop-list li a {
     display: flex;
     align-items: center;
     gap: 22px;
-    padding: 20px 18px;
-    transition: background 0.3s ease;
+    padding: 22px 20px;
+    transition: background .3s ease;
 }
 
 .shop-list li a:hover {
-    background: #f8f7f4;
+    background: #1b1812;
 }
 
 .shop-number {
-    flex: 0 0 25px;
-    color: #a77b32;
-    font-size: 12px;
-    letter-spacing: 1px;
+    flex: 0 0 30px;
+    color: #d6ad68;
+    font-size: 14px;
 }
 
 .shop-name {
     flex: 1;
     min-width: 0;
-    color: #333333;
-    font-size: 15px;
+    color: #ffffff;
+    font-size: 16px;
 }
 
 .shop-arrow {
-    color: #a77b32;
-    font-size: 20px;
-    transition: transform 0.3s ease;
+    color: #d6ad68;
+    font-size: 23px;
+    transition: transform .3s ease;
 }
 
 .shop-list li a:hover .shop-arrow {
@@ -642,15 +694,16 @@ img {
 }
 
 
-/* ========================================
-   PARTNER BANNER
-======================================== */
+/* ==========================================
+   13. PARTNER BANNER
+========================================== */
 
 .partner-banner {
-    overflow: hidden;
     width: 100%;
     padding: 75px 20px;
+    overflow: hidden;
     text-align: center;
+
     background: linear-gradient(
         135deg,
         #888888 0%,
@@ -662,8 +715,9 @@ img {
 
 .partner-banner h2 {
     margin: 0;
-    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-    font-size: clamp(24px, 3vw, 34px);
+
+    font-family: "Yu Mincho", serif;
+    font-size: clamp(25px, 3vw, 38px);
     font-weight: 500;
     line-height: 1.8;
     letter-spacing: 2px;
@@ -671,48 +725,294 @@ img {
 
 .partner-banner > p:last-child {
     margin: 18px 0 0;
-    color: #666666;
-    font-size: 13px;
+    color: #555555;
+    font-size: 14px;
     line-height: 2.2;
 }
 
 
-/* ========================================
-   ECO CAR RENTAL BANNER
-======================================== */
+/* ==========================================
+   14. ECO RENTAL SLIDE BANNER
+========================================== */
 
 .eco-rental-banner {
     width: 100%;
     margin: 0;
     padding: 0;
     overflow: hidden;
+    position: relative;
+
+    background: #080808;
+    border-top: 1px solid rgba(189,150,109,.5);
+    border-bottom: 1px solid rgba(189,150,109,.5);
 }
 
-.eco-rental-banner img {
+.eco-banner-track {
+    display: flex;
+    width: 200%;
+    animation: ecoBannerMove 35s linear infinite;
+    will-change: transform;
+}
+
+.eco-banner-item {
+    flex: 0 0 50%;
+    width: 50%;
+    min-width: 0;
+}
+
+.eco-banner-item img {
     display: block;
     width: 100%;
     height: auto;
-    object-fit: contain;
+    aspect-ratio: 1920 / 550;
+    object-fit: cover;
+}
+
+@keyframes ecoBannerMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 
-/* ========================================
-   FOOTER
-======================================== */
+/* ==========================================
+   15. VISITOR COUNTER
+========================================== */
+
+.visitor-counter {
+    width: 180px !important;
+    max-width: 180px !important;
+    margin: 25px auto !important;
+    padding: 10px !important;
+
+    border: 2px solid #d6ad22 !important;
+    border-radius: 9px !important;
+
+    background: #a90018 !important;
+    box-shadow: 0 0 0 2px #111111 !important;
+}
+
+.visitor-counter .label {
+    font-size: 12px !important;
+    letter-spacing: 2px !important;
+    margin-bottom: 5px !important;
+}
+
+.visitor-counter #count {
+    font-size: 25px !important;
+    letter-spacing: 4px !important;
+    padding: 3px !important;
+    line-height: 1.5 !important;
+}
+
+.visitor-counter .caption {
+    font-size: 8px !important;
+    margin-top: 5px !important;
+    letter-spacing: 1px !important;
+}
+
+
+/* ==========================================
+   16. RIGHT SIDEBAR
+   独立ブラックパネル
+========================================== */
+
+.partner-sidebar {
+    background: transparent;
+    color: #ffffff;
+    font-family: inherit;
+}
+
+/* パネル */
+
+.partner-sidebar-box {
+    position: relative;
+
+    padding: 30px 25px !important;
+    margin-bottom: 28px !important;
+
+    background: linear-gradient(
+        145deg,
+        #1b1b1b 0%,
+        #080808 100%
+    ) !important;
+
+    border: 1px solid #a9854c !important;
+    border-radius: 5px !important;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.45),
+        0 0 15px rgba(180,140,75,.08) !important;
+}
+
+/* 左側ゴールドライン */
+
+.partner-sidebar-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 4px;
+    height: 100%;
+
+    background: linear-gradient(
+        to bottom,
+        #f0d294,
+        #a77b3e,
+        #f0d294
+    );
+}
+
+/* 英字 */
+
+.partner-sidebar-label {
+    margin-bottom: 12px;
+    color: #d7b474 !important;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+/* 日本語タイトル */
+
+.partner-sidebar-title {
+    margin-bottom: 20px;
+    color: #ffffff !important;
+    font-family: "Yu Mincho", serif;
+    font-size: 25px !important;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* メニュー */
+
+.partner-sidebar-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.partner-sidebar-links li {
+    border-top: 1px solid #39332a !important;
+}
+
+.partner-sidebar-links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 17px 3px !important;
+
+    color: #eeeeee !important;
+    font-size: 14px;
+
+    transition: .3s ease;
+}
+
+.partner-sidebar-links a span {
+    color: #d5ae6e !important;
+    font-size: 19px;
+}
+
+.partner-sidebar-links a:hover {
+    color: #e8c17d !important;
+    background: rgba(198,157,91,.08);
+    padding-left: 12px !important;
+}
+
+/* 電話番号 */
+
+.partner-sidebar-phone {
+    display: block;
+    margin: 18px 0;
+
+    color: #d6ad68;
+    font-size: 23px;
+}
+
+/* 問い合わせボタン */
+
+.partner-sidebar-button {
+    display: block;
+    padding: 17px 12px;
+
+    background: linear-gradient(
+        110deg,
+        #987342,
+        #e0bf83,
+        #987342
+    );
+
+    color: #111111;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+
+    transition: .3s ease;
+}
+
+.partner-sidebar-button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   17. PARTNER PROJECT
+========================================== */
+
+.partner-project h2 {
+    position: relative;
+    display: inline-block;
+
+    color: #ffffff;
+
+    font-family:
+        "游明朝",
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        "Noto Serif JP",
+        serif;
+
+    font-size: clamp(42px, 5.5vw, 68px);
+    font-weight: 700;
+    letter-spacing: 8px;
+    line-height: 1.5;
+    margin: 0;
+
+    text-shadow:
+        0 3px 10px rgba(0,0,0,.8),
+        0 0 25px rgba(220,174,91,.3);
+
+    animation: bigTitleIn 1.2s ease both;
+}
+
+
+/* ==========================================
+   18. FOOTER
+========================================== */
 
 .site-footer {
+    padding: 75px 7% 25px;
+
     background: #111111;
     color: #ffffff;
-    padding: 75px 7% 25px;
+
     border-top: 2px solid #a88950;
 }
 
 .footer-inner {
-    max-width: 1200px;
-    margin: 0 auto;
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr;
     gap: 60px;
+
+    max-width: 1200px;
+    margin: 0 auto;
     padding-bottom: 60px;
 }
 
@@ -726,31 +1026,31 @@ img {
 
 .footer-logo span {
     display: block;
+    margin-top: 5px;
     color: #c5a46a;
     font-size: 9px;
     letter-spacing: 4px;
-    margin-top: 5px;
 }
 
 .footer-concept {
+    margin-top: 30px;
     color: #c5a46a;
     font-size: 16px;
     letter-spacing: 2px;
-    margin-top: 30px;
 }
 
 .footer-description {
+    margin-top: 12px;
     color: #aaaaaa;
     font-size: 12px;
     line-height: 2;
-    margin-top: 12px;
 }
 
 .footer-heading {
+    margin-bottom: 25px;
     color: #c5a46a;
     font-size: 11px;
     letter-spacing: 3px;
-    margin-bottom: 25px;
 }
 
 .footer-nav {
@@ -760,10 +1060,10 @@ img {
 }
 
 .footer-nav a {
+    margin-bottom: 15px;
     color: #dddddd;
     font-size: 13px;
-    margin-bottom: 15px;
-    transition: color 0.3s;
+    transition: color .3s;
 }
 
 .footer-nav a:hover {
@@ -780,6 +1080,7 @@ img {
     max-width: 1200px;
     margin: 0 auto;
     padding-top: 22px;
+
     border-top: 1px solid #444444;
     text-align: center;
 }
@@ -791,46 +1092,90 @@ img {
 }
 
 
-/* ========================================
-   TABLET
-======================================== */
+/* ==========================================
+   19. PC LAYOUT
+   右サイドバー独立配置
+========================================== */
 
-@media (max-width: 800px) {
+@media (min-width: 1100px) {
 
     .partner-section {
-        width: 90%;
-        padding: 65px 0 80px;
+        width: calc(100% - 340px);
+        margin: 0 340px 0 0;
+        padding: 100px 3% 120px;
+    }
+
+    .partner-inner {
+        max-width: 1750px;
+    }
+
+    .partner-sidebar {
+        position: fixed;
+        top: 100px;
+        right: 25px;
+
+        width: 280px;
+        max-height: calc(100vh - 125px);
+
+        overflow-y: auto;
+        z-index: 100;
+    }
+
+}
+
+
+/* ==========================================
+   20. TABLET
+========================================== */
+
+@media (max-width: 1099px) {
+
+    .partner-sidebar {
+        position: static;
+        width: 92%;
+        max-width: 650px;
+        margin: 50px auto;
+    }
+
+    .partner-section {
+        width: 100%;
+        margin: 0 auto;
     }
 
     .partner-grid {
-        gap: 22px;
-    }
-
-    .partner-image-link {
-        height: 210px;
+        gap: 25px;
     }
 
     .partner-content {
-        padding: 20px;
+        padding: 25px;
     }
 
     .partner-content h3 {
-        font-size: 20px;
+        font-size: 25px;
     }
 
-    .partner-info span {
-        flex-basis: 85px;
+    .partner-description {
+        font-size: 14px;
+    }
+
+    .partner-info p {
+        font-size: 13px;
+    }
+
+    .partner-image-link {
+        aspect-ratio: 16 / 9;
     }
 
     .footer-inner {
         gap: 35px;
     }
+
 }
 
 
-/* ========================================
-   MOBILE HEADER
-======================================== */
+/* ==========================================
+   21. MOBILE HEADER
+========================================== */
 
 @media (max-width: 768px) {
 
@@ -856,14 +1201,18 @@ img {
 
     .menu-toggle {
         display: flex;
+
         width: 40px;
         height: 40px;
+
         flex-direction: column;
         justify-content: center;
         align-items: center;
         gap: 5px;
+
         margin-left: auto;
         padding: 8px;
+
         flex-shrink: 0;
         background: transparent;
         border: none;
@@ -879,12 +1228,16 @@ img {
 
     .header-nav {
         display: none;
+
         position: absolute;
         top: 65px;
         left: 0;
+
         width: 100%;
         padding: 10px 20px;
+
         background: #111111;
+
         flex-direction: column;
         align-items: stretch;
         gap: 0;
@@ -897,66 +1250,110 @@ img {
     .header-nav a {
         display: block;
         padding: 14px 5px;
+
         color: #ffffff;
         border-bottom: 1px solid #333333;
     }
+
 }
 
 
-/* ========================================
-   MOBILE LAYOUT
-======================================== */
+/* ==========================================
+   22. MOBILE LAYOUT
+========================================== */
 
 @media (max-width: 600px) {
 
+    /* HERO */
+
     .hero {
-        min-height: 280px;
-        padding: 65px 15px;
+        min-height: 300px;
+        padding: 55px 15px;
     }
 
     .hero .lead,
     .hero .hero-label {
-        font-size: 10px;
-        letter-spacing: 0.35em;
+        font-size: 11px;
+        letter-spacing: .35em;
+        margin-bottom: 15px;
     }
 
-  .hero h1 {
-    font-size: clamp(32px, 8vw, 44px);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    line-height: 1.5;
-}
-
-    .hero .hero-description,
-    .hero .description {
-        font-size: 12px;
-        letter-spacing: 0.08em;
+    .hero h1 {
+        font-size: clamp(37px, 9vw, 52px);
+        letter-spacing: .04em;
+        line-height: 1.45;
+        margin-bottom: 22px;
     }
 
-    .hero .hero-sub {
-        font-size: 10px;
+    .hero .heading-decoration {
+        margin-bottom: 20px;
+        gap: 10px;
     }
 
     .hero .heading-decoration span:not(.decoration-diamond) {
         width: 38px;
     }
 
+    .hero .hero-description,
+    .hero .description {
+        font-size: 12px;
+        letter-spacing: .08em;
+    }
+
+    .hero .hero-sub {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+
+    /* PARTNER SECTION */
+
     .partner-section {
-        width: 90%;
-        padding: 60px 0 75px;
+        padding: 65px 4% 80px;
     }
 
-    .section-heading {
-        margin-bottom: 30px;
+    .partner-section .section-heading {
+        min-height: 270px;
+        padding: 45px 12px;
+        margin-bottom: 40px;
     }
 
-    .section-heading h2 {
-        font-size: 26px;
+    .partner-section .section-heading .section-label {
+        font-size: 12px;
+        letter-spacing: 5px;
+        margin-bottom: 15px;
     }
+
+    .partner-section .section-heading h2 {
+        font-size: clamp(34px, 8vw, 43px);
+        letter-spacing: 3px;
+        line-height: 1.5;
+    }
+
+    .partner-section .heading-line {
+        margin: 20px auto;
+    }
+
+    .partner-section .heading-line::before,
+    .partner-section .heading-line::after {
+        width: 40px;
+    }
+
+    .partner-section .section-description {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+
+    /* GRID */
 
     .partner-grid {
         grid-template-columns: 1fr;
         gap: 28px;
+    }
+
+    .partner-card {
+        border-radius: 4px;
     }
 
     .partner-image-link {
@@ -964,39 +1361,130 @@ img {
         aspect-ratio: 3 / 2;
     }
 
+    .image-label {
+        left: 13px;
+        bottom: 13px;
+        padding: 6px 12px;
+        font-size: 10px;
+    }
+
     .partner-content {
-        padding: 22px;
+        padding: 23px 20px 25px;
+    }
+
+    .partner-category {
+        font-size: 12px;
     }
 
     .partner-content h3 {
-        font-size: 22px;
+        font-size: 24px;
+        margin-bottom: 15px;
     }
 
     .partner-description {
         min-height: 0;
+        font-size: 13px;
+        line-height: 2;
     }
 
+    .partner-info {
+        padding: 15px 0;
+    }
+
+    .partner-info p {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .partner-info span {
+        flex: 0 0 85px;
+    }
+
+    .detail-button {
+        padding: 15px 17px;
+        font-size: 13px;
+    }
+
+    .detail-button span {
+        font-size: 20px;
+    }
+
+
+    /* SHOP LIST */
+
     .shop-name-list {
-        margin-top: 55px;
-        padding-top: 40px;
+        margin-top: 65px;
+        padding: 45px 5px 0;
     }
 
     .shop-list-heading h2 {
-        font-size: 24px;
+        font-size: 27px;
+    }
+
+    .shop-list-heading > p:last-child {
+        font-size: 12px;
     }
 
     .shop-list li a {
-        gap: 14px;
-        padding: 18px 10px;
+        gap: 12px;
+        padding: 17px 8px;
+    }
+
+    .shop-number {
+        flex-basis: 22px;
+        font-size: 11px;
     }
 
     .shop-name {
         font-size: 13px;
     }
 
-    .partner-banner {
-        padding: 60px 18px;
+    .shop-arrow {
+        font-size: 19px;
     }
+
+
+    /* BANNER */
+
+    .partner-banner {
+        padding: 55px 18px;
+    }
+
+    .partner-banner h2 {
+        font-size: 23px;
+    }
+
+    .partner-banner > p:last-child {
+        font-size: 12px;
+    }
+
+    .eco-banner-track {
+        animation-duration: 22s;
+    }
+
+    .eco-banner-item img {
+        aspect-ratio: 1920 / 700;
+        object-fit: cover;
+    }
+
+
+    /* SIDEBAR */
+
+    .partner-sidebar {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    .partner-sidebar-box {
+        padding: 25px 20px !important;
+    }
+
+    .partner-sidebar-title {
+        font-size: 22px !important;
+    }
+
+
+    /* FOOTER */
 
     .site-footer {
         padding: 55px 6% 20px;
@@ -1015,1111 +1503,23 @@ img {
     .footer-bottom p {
         font-size: 8px;
     }
+
 }
 
 
-/* ========================================
-   REDUCED MOTION
-======================================== */
+/* ==========================================
+   23. REDUCED MOTION
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .hero .lead,
-    .hero .hero-label,
-    .hero h1,
-    .hero .hero-description,
-    .hero .description,
-    .hero .hero-sub {
-        animation: none;
-        opacity: 1;
-        transform: none;
-    }
-}
-
-
-
-/* ==========================================
-   ECO RENTAL CONTINUOUS SLIDE BANNER
-   横方向に途切れず流れるバナー
-========================================== */
-
-.eco-rental-banner {
-    width: 100%;
-    overflow: hidden;
-    position: relative;
-    background: #080808;
-    padding: 0;
-    margin: 0;
-    border-top: 1px solid rgba(189,150,109,.5);
-    border-bottom: 1px solid rgba(189,150,109,.5);
-}
-
-/* スライド全体 */
-.eco-banner-track {
-    display: flex;
-    width: 200%;
-    animation: ecoBannerMove 35s linear infinite;
-    will-change: transform;
-}
-
-/* 画像1枚分 */
-.eco-banner-item {
-    flex: 0 0 50%;
-    width: 50%;
-    min-width: 0;
-}
-
-/* バナー画像 */
-.eco-banner-item img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1920 / 550;
-    object-fit: cover;
-}
-
-/* 左方向へ連続移動 */
-@keyframes ecoBannerMove {
-    from {
-        transform: translateX(0);
-    }
-
-    to {
-        transform: translateX(-50%);
-    }
-}
-
-/* スマートフォン */
-@media (max-width: 768px) {
-
-    .eco-banner-track {
-        animation-duration: 22s;
-    }
-
-    .eco-banner-item img {
-        aspect-ratio: 1920 / 700;
-        object-fit: cover;
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
     }
 
 }
-
-
-
-
-
-
-/* ==========================================
-   PARTNER LIST 大型リニューアル
-   提携店舗一覧を大きく・見やすくする
-========================================== */
-
-/* セクション全体 */
-.partner-section {
-    width: 94%;
-    max-width: 1500px;
-    margin: 0 auto;
-    padding: 110px 0 120px;
-}
-
-/* 見出し */
-.section-heading {
-    margin-bottom: 65px;
-}
-
-.section-heading .section-label {
-    font-size: 15px;
-    letter-spacing: 4px;
-    color: #a77b32;
-}
-
-.section-heading h2 {
-    font-size: clamp(38px, 4vw, 50px);
-    letter-spacing: 5px;
-    margin: 10px 0;
-}
-
-.section-description {
-    font-size: 16px;
-    line-height: 2;
-    margin-top: 20px;
-}
-
-/* 店舗カードを大型化 */
-.partner-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 45px;
-}
-
-/* カード */
-.partner-card {
-    border: 1px solid #e4dfd5;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.045);
-}
-
-/* 写真を大きく */
-.partner-image-link {
-    height: 340px;
-}
-
-/* 写真のカテゴリー表示 */
-.image-label {
-    bottom: 20px;
-    left: 20px;
-    padding: 9px 17px;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-/* カード内部 */
-.partner-content {
-    padding: 35px 38px 38px;
-}
-
-/* 店舗カテゴリー */
-.partner-category {
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-/* 店舗名 */
-.partner-content h3 {
-    font-size: 30px;
-    margin-bottom: 20px;
-}
-
-/* 店舗紹介文 */
-.partner-description {
-    min-height: 110px;
-    font-size: 15px;
-    line-height: 2.2;
-    margin-bottom: 28px;
-}
-
-/* 所在地・特典 */
-.partner-info {
-    padding: 20px 0;
-}
-
-.partner-info p {
-    font-size: 14px;
-    gap: 18px;
-    margin: 9px 0;
-    line-height: 1.9;
-}
-
-.partner-info span {
-    flex-basis: 110px;
-    flex-shrink: 0;
-}
-
-/* 詳細ボタン */
-.detail-button {
-    margin-top: 28px;
-    padding: 19px 24px;
-    font-size: 15px;
-    letter-spacing: 2px;
-}
-
-.detail-button span {
-    font-size: 23px;
-}
-
-/* 下部の提携店舗一覧 */
-.shop-name-list {
-    margin-top: 110px;
-    padding-top: 80px;
-}
-
-.shop-list-heading h2 {
-    font-size: 38px;
-}
-
-.shop-list-heading > p:last-child {
-    font-size: 15px;
-}
-
-.shop-list li a {
-    padding: 25px 24px;
-}
-
-.shop-number {
-    font-size: 15px;
-}
-
-.shop-name {
-    font-size: 17px;
-}
-
-.shop-arrow {
-    font-size: 24px;
-}
-
-/* タブレット */
-@media (max-width: 900px) {
-    .partner-section {
-        width: 92%;
-    }
-
-    .partner-grid {
-        gap: 25px;
-    }
-
-    .partner-image-link {
-        height: 260px;
-    }
-
-    .partner-content {
-        padding: 25px;
-    }
-
-    .partner-content h3 {
-        font-size: 25px;
-    }
-
-    .partner-description {
-        font-size: 14px;
-    }
-}
-
-/* スマートフォン */
-@media (max-width: 600px) {
-    .partner-section {
-        width: 92%;
-        padding: 70px 0 80px;
-    }
-
-    .section-heading {
-        margin-bottom: 40px;
-    }
-
-    .section-heading h2 {
-        font-size: 30px;
-    }
-
-    .section-description {
-        font-size: 13px;
-    }
-
-    .partner-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .partner-image-link {
-        height: auto;
-        aspect-ratio: 3 / 2;
-    }
-
-    .partner-content {
-        padding: 25px 22px 28px;
-    }
-
-    .partner-content h3 {
-        font-size: 25px;
-    }
-
-    .partner-description {
-        font-size: 14px;
-        min-height: 0;
-    }
-
-    .partner-info p {
-        font-size: 13px;
-    }
-
-    .detail-button {
-        padding: 17px;
-    }
-
-    .shop-name-list {
-        margin-top: 70px;
-        padding-top: 50px;
-    }
-}
-
-
-
-
-/* ==========================================
-   PARTNER LIST - BLACK LUXURY DESIGN
-   大型店舗紹介レイアウト
-========================================== */
-
-/* 全体背景 */
-.partner-section {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 110px 3% 130px;
-    background: #080808;
-    color: #fff;
-}
-
-.partner-inner {
-    width: 100%;
-    max-width: 1750px;
-    margin: 0 auto;
-}
-
-/* 見出し */
-.section-heading {
-    text-align: center;
-    margin-bottom: 75px;
-}
-
-.section-heading .section-label {
-    color: #d6ad68;
-    font-size: 17px;
-    letter-spacing: 7px;
-    font-weight: 700;
-    margin-bottom: 15px;
-}
-
-.section-heading h2 {
-    color: #fff;
-    font-family: "Yu Mincho", serif;
-    font-size: clamp(42px, 5vw, 64px);
-    font-weight: 600;
-    letter-spacing: 9px;
-    margin: 0;
-}
-
-.heading-line {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
-    margin: 25px auto;
-    color: #d6ad68;
-}
-
-.heading-line::before,
-.heading-line::after {
-    content: "";
-    width: 100px;
-    height: 2px;
-    background: #d6ad68;
-}
-
-.heading-line span {
-    font-size: 17px;
-}
-
-.section-description {
-    color: #ccc;
-    font-size: 17px;
-    letter-spacing: 1.5px;
-    line-height: 2;
-    margin-top: 25px;
-}
-
-/* 店舗グリッド */
-.partner-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 35px;
-    align-items: stretch;
-}
-
-/* 店舗カード */
-.partner-card {
-    min-width: 0;
-    overflow: hidden;
-    background: #111;
-    border: 2px solid #b58a43;
-    border-radius: 5px;
-    box-shadow: 0 12px 35px rgba(0,0,0,.5);
-    transition: transform .35s, box-shadow .35s;
-}
-
-.partner-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 18px 45px rgba(181,138,67,.18);
-}
-
-/* 写真 */
-.partner-image-link {
-    height: auto;
-    aspect-ratio: 16 / 9;
-    position: relative;
-    overflow: hidden;
-    background: #222;
-}
-
-.partner-image-link img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .7s ease;
-}
-
-.partner-card:hover .partner-image-link img {
-    transform: scale(1.045);
-}
-
-/* 写真カテゴリー */
-.image-label {
-    position: absolute;
-    left: 22px;
-    bottom: 20px;
-    padding: 9px 19px;
-    background: #d6ad68;
-    color: #111;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-/* 店舗情報 */
-.partner-content {
-    padding: 35px 38px 38px;
-    background: linear-gradient(180deg, #171717, #0b0b0b);
-}
-
-.partner-category {
-    color: #d6ad68;
-    font-size: 15px;
-    letter-spacing: 2px;
-    margin: 0 0 10px;
-}
-
-.partner-content h3 {
-    color: #fff;
-    font-family: "Yu Mincho", serif;
-    font-size: clamp(28px, 2.3vw, 36px);
-    font-weight: 600;
-    letter-spacing: 2px;
-    margin: 0 0 22px;
-    line-height: 1.5;
-}
-
-/* 紹介文 */
-.partner-description {
-    min-height: 125px;
-    color: #dedede;
-    font-size: 16px;
-    line-height: 2.15;
-    margin: 0 0 25px;
-}
-
-/* 所在地・特典 */
-.partner-info {
-    padding: 19px 0;
-    border-top: 1px solid #6d542e;
-    border-bottom: 1px solid #6d542e;
-}
-
-.partner-info p {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    color: #eee;
-    font-size: 15px;
-    line-height: 1.9;
-    margin: 7px 0;
-}
-
-.partner-info span {
-    flex: 0 0 115px;
-    color: #d6ad68;
-    font-weight: 700;
-}
-
-.partner-info b {
-    color: #f2cd80;
-}
-
-/* 詳細ボタン */
-.detail-button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 27px;
-    padding: 19px 24px;
-    border: 2px solid #c59b55;
-    background: transparent;
-    color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    transition: .3s;
-}
-
-.detail-button span {
-    color: #e1bd78;
-    font-size: 27px;
-}
-
-.detail-button:hover {
-    background: #c59b55;
-    color: #111;
-}
-
-.detail-button:hover span {
-    color: #111;
-}
-
-/* 下部の全店舗一覧も黒に統一 */
-.shop-name-list {
-    margin-top: 110px;
-    padding: 75px 35px 0;
-    border-top: 1px solid #70572f;
-    background: #080808;
-}
-
-.shop-list-heading h2 {
-    color: #fff;
-    font-size: 38px;
-}
-
-.shop-list-heading .section-label {
-    color: #d6ad68;
-}
-
-.shop-list-heading > p:last-child {
-    color: #bbb;
-    font-size: 15px;
-}
-
-.shop-list {
-    border-top: 1px solid #4d402b;
-}
-
-.shop-list li {
-    border-bottom: 1px solid #4d402b;
-}
-
-.shop-list li a {
-    padding: 24px 25px;
-}
-
-.shop-number,
-.shop-arrow {
-    color: #d6ad68;
-}
-
-.shop-name {
-    color: #fff;
-    font-size: 17px;
-}
-
-.shop-list li a:hover {
-    background: #1b1812;
-}
-
-/* タブレット */
-@media (max-width: 900px) {
-    .partner-section {
-        padding: 80px 3%;
-    }
-
-    .partner-grid {
-        gap: 22px;
-    }
-
-    .partner-content {
-        padding: 25px;
-    }
-
-    .partner-description {
-        font-size: 14px;
-    }
-
-    .partner-info p {
-        font-size: 13px;
-    }
-}
-
-/* スマートフォン */
-@media (max-width: 600px) {
-    .partner-section {
-        padding: 65px 4% 80px;
-    }
-
-    .section-heading {
-        margin-bottom: 40px;
-    }
-
-    .section-heading h2 {
-        font-size: 32px;
-        letter-spacing: 4px;
-    }
-
-    .section-description {
-        font-size: 13px;
-    }
-
-    .partner-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
-
-    .partner-image-link {
-        aspect-ratio: 3 / 2;
-    }
-
-    .partner-content {
-        padding: 25px 20px;
-    }
-
-    .partner-content h3 {
-        font-size: 27px;
-    }
-
-    .partner-description {
-        min-height: 0;
-        font-size: 14px;
-    }
-
-    .partner-info span {
-        flex-basis: 90px;
-    }
-
-    .detail-button {
-        padding: 16px;
-        font-size: 14px;
-    }
-
-    .shop-name-list {
-        padding: 50px 10px 0;
-        margin-top: 65px;
-    }
-
-    .shop-list-heading h2 {
-        font-size: 28px;
-    }
-}
-
-
-
-.partner-project h2 {
-    position: relative;
-    display: inline-block;
-    color: #fff;
-    font-family: "游明朝", "Yu Mincho",
-                 "Hiragino Mincho ProN", "Noto Serif JP", serif;
-    font-size: clamp(42px, 5.5vw, 68px);
-    font-weight: 700;
-    letter-spacing: 8px;
-    line-height: 1.5;
-    margin: 0;
-    text-shadow:
-        0 3px 10px rgba(0,0,0,.8),
-        0 0 25px rgba(220,174,91,.3);
-    animation: partnerTitleIn 1.2s cubic-bezier(.2,.8,.2,1) both;
-}
-
-
-
-/* =================================
-   VISITOR COUNTER コンパクト化
-================================= */
-
-.visitor-counter {
-    width: 180px !important;
-    max-width: 180px !important;
-    margin: 20px auto !important;
-    padding: 9px !important;
-    border: 2px solid #d6ad22 !important;
-    border-radius: 9px !important;
-    background: #a90018 !important;
-    box-shadow: 0 0 0 2px #111 !important;
-}
-
-.visitor-counter .label {
-    font-size: 12px !important;
-    letter-spacing: 2px !important;
-    margin-bottom: 5px !important;
-}
-
-.visitor-counter #count {
-    font-size: 25px !important;
-    letter-spacing: 4px !important;
-    padding: 3px !important;
-    line-height: 1.5 !important;
-}
-
-.visitor-counter .caption {
-    font-size: 8px !important;
-    margin-top: 5px !important;
-    letter-spacing: 1px !important;
-}
-
-
-
-
-/* =====================================
-   提携店舗のご紹介 強制大型化
-===================================== */
-
-/* 見出しを含む帯全体 */
-.partner-section {
-    position: relative;
-}
-
-/* 見出しエリア */
-.partner-section .section-heading {
-    min-height: 380px !important;
-    padding: 100px 20px !important;
-    margin-bottom: 80px !important;
-    background: linear-gradient(
-        115deg,
-        #050505 0%,
-        #17130d 45%,
-        #594324 100%
-    ) !important;
-    border-top: 3px solid #d6ad68 !important;
-    border-bottom: 3px solid #d6ad68 !important;
-    text-align: center !important;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-/* 英字 */
-.partner-section .section-heading .section-label {
-    font-size: 17px !important;
-    letter-spacing: 8px !important;
-    color: #e8bf70 !important;
-    margin-bottom: 25px !important;
-}
-
-/* メインタイトル・明朝体 */
-.partner-section .section-heading h2 {
-    font-family: "游明朝", "Yu Mincho",
-        "Hiragino Mincho ProN", "Noto Serif JP", serif !important;
-    font-size: clamp(48px, 7vw, 82px) !important;
-    font-weight: 700 !important;
-    letter-spacing: 12px !important;
-    color: #fff !important;
-    text-shadow: 0 0 25px rgba(220,175,95,.5);
-    animation: bigTitleIn 1.3s ease both;
-}
-
-/* ゴールドライン */
-.partner-section .heading-line {
-    margin: 30px auto !important;
-}
-
-.partner-section .heading-line::before,
-.partner-section .heading-line::after {
-    width: 150px !important;
-    height: 3px !important;
-    background: #e1b55e !important;
-}
-
-/* 説明文 */
-.partner-section .section-description {
-    color: #fff !important;
-    font-size: 18px !important;
-    letter-spacing: 3px !important;
-    margin-top: 20px !important;
-}
-
-/* 背景を横切る光 */
-.partner-section .section-heading::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-        110deg,
-        transparent 35%,
-        rgba(255,220,150,.18) 50%,
-        transparent 65%
-    );
-    animation: goldSweep 5s ease-in-out infinite;
-}
-
-/* 登場アニメーション */
-@keyframes bigTitleIn {
-    from {
-        opacity: 0;
-        transform: translateY(45px) scale(.92);
-        filter: blur(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-    }
-}
-
-@keyframes goldSweep {
-    0% {
-        transform: translateX(-100%);
-    }
-    100% {
-        transform: translateX(100%);
-    }
-}
-
-/* スマホ */
-@media(max-width:600px) {
-    .partner-section .section-heading {
-        min-height: 280px !important;
-        padding: 65px 15px !important;
-    }
-
-    .partner-section .section-heading h2 {
-        font-size: 36px !important;
-        letter-spacing: 4px !important;
-    }
-
-    .partner-section .section-description {
-        font-size: 13px !important;
-        letter-spacing: 1px !important;
-    }
-}
-
-
-
-
-
-
-/* ==========================================
-   RIGHT SIDEBAR
-   ブラック × ゴールド
-========================================== */
-
-/* メインコンテンツとサイドバーの配置 */
-body {
-    --sidebar-width: 290px;
-}
-
-/* PCレイアウト */
-@media (min-width: 1100px) {
-
-    .partner-section {
-        width: calc(100% - 330px) !important;
-        max-width: none !important;
-        margin-left: 0 !important;
-        margin-right: 330px !important;
-    }
-
-    .partner-sidebar {
-        position: fixed;
-        top: 100px;
-        right: 25px;
-        width: 280px;
-        max-height: calc(100vh - 130px);
-        overflow-y: auto;
-        z-index: 100;
-        color: #fff;
-        font-family: inherit;
-    }
-}
-
-/* サイドバーカード */
-.partner-sidebar-box {
-    background: #090909;
-    border: 1px solid #9b7945;
-    padding: 27px 24px;
-    margin-bottom: 25px;
-    box-shadow: 0 8px 25px rgba(0,0,0,.3);
-}
-
-/* 英字見出し */
-.partner-sidebar-label {
-    color: #c6a16b;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    margin-bottom: 12px;
-}
-
-/* 日本語見出し */
-.partner-sidebar-title {
-    color: #fff;
-    font-size: 23px;
-    font-weight: bold;
-    margin-bottom: 20px;
-}
-
-/* リンク */
-.partner-sidebar-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.partner-sidebar-links li {
-    border-top: 1px solid #45403a;
-}
-
-.partner-sidebar-links a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 17px 0;
-    color: #ddd;
-    text-decoration: none;
-    font-size: 14px;
-    transition: .3s;
-}
-
-.partner-sidebar-links a span {
-    color: #c6a16b;
-    font-size: 18px;
-}
-
-.partner-sidebar-links a:hover {
-    color: #e3bd7e;
-    padding-left: 7px;
-}
-
-/* 店舗情報 */
-.partner-sidebar-phone {
-    color: #c6a16b;
-    font-size: 24px;
-    margin: 18px 0;
-    display: block;
-    text-decoration: none;
-}
-
-.partner-sidebar-button {
-    display: block;
-    padding: 17px 10px;
-    background: #b89568;
-    color: #111;
-    font-weight: bold;
-    text-align: center;
-    text-decoration: none;
-    transition: .3s;
-}
-
-.partner-sidebar-button:hover {
-    background: #e2c18f;
-}
-
-/* タブレット・スマホ */
-@media (max-width: 1099px) {
-    .partner-sidebar {
-        position: static;
-        width: 92%;
-        max-width: 600px;
-        margin: 50px auto;
-    }
-
-    .partner-section {
-        width: 100% !important;
-        margin: 0 auto !important;
-    }
-}
-
-
-/* ==========================================
-   SIDEBAR 独立パネルデザイン
-========================================== */
-
-.partner-sidebar {
-    background: transparent !important;
-}
-
-/* サイドバー各パネル */
-.partner-sidebar-box {
-    background: linear-gradient(
-        145deg,
-        #171717 0%,
-        #080808 100%
-    ) !important;
-
-    border: 1px solid #a9854c !important;
-    border-radius: 5px !important;
-
-    padding: 30px 25px !important;
-    margin-bottom: 28px !important;
-
-    box-shadow:
-        0 12px 30px rgba(0,0,0,.35),
-        0 0 15px rgba(180,140,75,.08) !important;
-
-    position: relative;
-}
-
-/* 左側のゴールドライン */
-.partner-sidebar-box::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4px;
-    height: 100%;
-    background: linear-gradient(
-        to bottom,
-        #f0d294,
-        #a77b3e,
-        #f0d294
-    );
-}
-
-/* 見出し */
-.partner-sidebar-title {
-    color: #fff !important;
-    font-family: "Yu Mincho", serif;
-    font-size: 25px !important;
-    letter-spacing: 2px;
-}
-
-/* 英字ラベル */
-.partner-sidebar-label {
-    color: #d7b474 !important;
-    letter-spacing: 4px;
-}
-
-/* メニュー */
-.partner-sidebar-links li {
-    border-top: 1px solid #39332a !important;
-}
-
-.partner-sidebar-links a {
-    color: #eee !important;
-    padding: 18px 3px !important;
-    transition: .3s ease;
-}
-
-.partner-sidebar-links a:hover {
-    color: #e8c17d !important;
-    background: rgba(198,157,91,.08);
-    padding-left: 12px !important;
-}
-
-/* 矢印 */
-.partner-sidebar-links a span {
-    color: #d5ae6e !important;
-}
-
-/* 問い合わせボタン */
-.partner-sidebar-button {
-    background: linear-gradient(
-        110deg,
-        #987342,
-        #e0bf83,
-        #987342
-    ) !important;
-
-    color: #111 !important;
-    padding: 18px 12px !important;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: .3s;
-}
-
-.partner-sidebar-button:hover {
-    filter: brightness(1.2);
-    transform: translateY(-3px);
-}
-
-/* PCでは独立した右側パネル */
-@media (min-width: 1100px) {
-    .partner-sidebar {
-        right: 25px;
-        width: 280px;
-    }
-}
-
-
-
-
-
