@@ -1708,3 +1708,39 @@ img {
         0 0 25px rgba(220,174,91,.3);
     animation: partnerTitleIn 1.2s cubic-bezier(.2,.8,.2,1) both;
 }
+
+
+
+/* =================================
+   VISITOR COUNTER コンパクト化
+================================= */
+
+.visitor-counter {
+    width: 180px !important;
+    max-width: 180px !important;
+    margin: 20px auto !important;
+    padding: 9px !important;
+    border: 2px solid #d6ad22 !important;
+    border-radius: 9px !important;
+    background: #a90018 !important;
+    box-shadow: 0 0 0 2px #111 !important;
+}
+
+.visitor-counter .label {
+    font-size: 12px !important;
+    letter-spacing: 2px !important;
+    margin-bottom: 5px !important;
+}
+
+.visitor-counter #count {
+    font-size: 25px !important;
+    letter-spacing: 4px !important;
+    padding: 3px !important;
+    line-height: 1.5 !important;
+}
+
+.visitor-counter .caption {
+    font-size: 8px !important;
+    margin-top: 5px !important;
+    letter-spacing: 1px !important;
+}
