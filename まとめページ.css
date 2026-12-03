@@ -1744,3 +1744,131 @@ img {
     margin-top: 5px !important;
     letter-spacing: 1px !important;
 }
+
+
+
+
+/* =====================================
+   提携店舗のご紹介 強制大型化
+===================================== */
+
+/* 見出しを含む帯全体 */
+.partner-section {
+    position: relative;
+}
+
+/* 見出しエリア */
+.partner-section .section-heading {
+    min-height: 380px !important;
+    padding: 100px 20px !important;
+    margin-bottom: 80px !important;
+    background: linear-gradient(
+        115deg,
+        #050505 0%,
+        #17130d 45%,
+        #594324 100%
+    ) !important;
+    border-top: 3px solid #d6ad68 !important;
+    border-bottom: 3px solid #d6ad68 !important;
+    text-align: center !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 英字 */
+.partner-section .section-heading .section-label {
+    font-size: 17px !important;
+    letter-spacing: 8px !important;
+    color: #e8bf70 !important;
+    margin-bottom: 25px !important;
+}
+
+/* メインタイトル・明朝体 */
+.partner-section .section-heading h2 {
+    font-family: "游明朝", "Yu Mincho",
+        "Hiragino Mincho ProN", "Noto Serif JP", serif !important;
+    font-size: clamp(48px, 7vw, 82px) !important;
+    font-weight: 700 !important;
+    letter-spacing: 12px !important;
+    color: #fff !important;
+    text-shadow: 0 0 25px rgba(220,175,95,.5);
+    animation: bigTitleIn 1.3s ease both;
+}
+
+/* ゴールドライン */
+.partner-section .heading-line {
+    margin: 30px auto !important;
+}
+
+.partner-section .heading-line::before,
+.partner-section .heading-line::after {
+    width: 150px !important;
+    height: 3px !important;
+    background: #e1b55e !important;
+}
+
+/* 説明文 */
+.partner-section .section-description {
+    color: #fff !important;
+    font-size: 18px !important;
+    letter-spacing: 3px !important;
+    margin-top: 20px !important;
+}
+
+/* 背景を横切る光 */
+.partner-section .section-heading::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        110deg,
+        transparent 35%,
+        rgba(255,220,150,.18) 50%,
+        transparent 65%
+    );
+    animation: goldSweep 5s ease-in-out infinite;
+}
+
+/* 登場アニメーション */
+@keyframes bigTitleIn {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(.92);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes goldSweep {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* スマホ */
+@media(max-width:600px) {
+    .partner-section .section-heading {
+        min-height: 280px !important;
+        padding: 65px 15px !important;
+    }
+
+    .partner-section .section-heading h2 {
+        font-size: 36px !important;
+        letter-spacing: 4px !important;
+    }
+
+    .partner-section .section-description {
+        font-size: 13px !important;
+        letter-spacing: 1px !important;
+    }
+}
