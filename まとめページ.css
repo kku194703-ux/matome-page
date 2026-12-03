@@ -1648,3 +1648,33 @@ img {
     }
 }
 
+
+
+/* レンタカーバナー 高さ再調整 */
+
+.eco-rental-banner {
+    height: 350px !important;
+    overflow: hidden;
+}
+
+.eco-banner-track {
+    height: 100%;
+}
+
+.eco-banner-item {
+    height: 100%;
+}
+
+.eco-banner-item img {
+    width: 100%;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+}
+
+@media (max-width: 768px) {
+    .eco-rental-banner {
+        height: 190px !important;
+    }
+}
+
