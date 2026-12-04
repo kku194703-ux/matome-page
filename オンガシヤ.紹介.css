@@ -776,3 +776,322 @@ img:hover {
     }
 
 }
+
+
+
+
+/* =========================================
+   LARGE DESIGN UPGRADE
+   全体の大型化・写真の存在感アップ
+========================================= */
+
+/* 全体の横幅 */
+.section-inner {
+    width: 94%;
+    max-width: 1450px;
+}
+
+/* セクション見出し */
+h2 {
+    font-size: 44px;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+.section-label {
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+/* ヘッダー */
+.header-inner {
+    max-width: 1500px;
+    padding: 25px 4%;
+}
+
+.logo {
+    font-size: 25px;
+}
+
+.header-nav {
+    gap: 38px;
+}
+
+.header-nav a {
+    font-size: 15px;
+}
+
+/* メインビジュアル */
+.hero {
+    height: 680px;
+    min-height: 580px;
+}
+
+.hero-content {
+    max-width: 1250px;
+}
+
+.hero h1 {
+    font-size: clamp(46px, 5vw, 68px);
+}
+
+.hero-description {
+    font-size: 18px;
+    line-height: 2;
+}
+
+.eyebrow {
+    font-size: 16px;
+}
+
+/* 店舗紹介 */
+.intro {
+    padding: 130px 0;
+}
+
+.shop-introduction {
+    max-width: 1450px;
+    margin-top: 60px;
+}
+
+.shop-introduction h2 {
+    font-size: 46px;
+}
+
+.shop-description-image {
+    width: 550px;
+    height: 370px;
+    margin-right: 40px;
+    margin-bottom: 25px;
+}
+
+.shop-introduction p {
+    font-size: 19px;
+    line-height: 2.2;
+}
+
+/* おすすめメニュー */
+.menu-section {
+    padding: 120px 0 135px;
+}
+
+.menu-section .menu-grid {
+    gap: 30px;
+}
+
+.menu-card > img {
+    aspect-ratio: 4 / 3;
+}
+
+.menu-content {
+    padding: 30px;
+}
+
+.menu-number {
+    font-size: 12px;
+}
+
+.menu-content h3 {
+    font-size: 23px;
+    margin: 12px 0 16px;
+}
+
+.menu-content > p:not(.menu-number):not(.price) {
+    font-size: 16px;
+    line-height: 2;
+}
+
+.section-description {
+    font-size: 16px;
+    margin-bottom: 45px;
+}
+
+/* お店のストーリー */
+.story {
+    gap: 75px;
+    padding-top: 130px;
+    padding-bottom: 130px;
+}
+
+.story-image img {
+    aspect-ratio: 5 / 4;
+}
+
+.story-content p {
+    font-size: 18px;
+    line-height: 2.2;
+}
+
+/* コラボレーション */
+.offer {
+    padding: 120px 30px;
+}
+
+.offer-inner {
+    max-width: 1250px;
+}
+
+.offer-lead {
+    font-size: 17px;
+    margin-bottom: 45px;
+}
+
+.collaboration-grid {
+    gap: 30px;
+}
+
+.collaboration-card {
+    padding: 40px;
+}
+
+.collaboration-card h3 {
+    font-size: 27px;
+}
+
+.collaboration-text {
+    font-size: 17px;
+    line-height: 2.2;
+}
+
+/* 動画 */
+.collaboration-video {
+    width: 100%;
+}
+
+/* 店舗情報 */
+.shop-info {
+    padding-top: 120px;
+    padding-bottom: 120px;
+}
+
+.shop-info th,
+.shop-info td {
+    padding: 23px;
+    font-size: 17px;
+}
+
+.map-button {
+    padding: 18px 35px;
+    font-size: 15px;
+}
+
+/* フッター */
+.footer {
+    padding: 55px 5%;
+}
+
+.footer p:first-child {
+    font-size: 13px;
+}
+
+.footer p:last-child {
+    font-size: 15px;
+}
+
+
+/* =========================================
+   TABLET・MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .section-inner {
+        width: 92%;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .hero {
+        height: 500px;
+        min-height: 440px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .intro,
+    .menu-section,
+    .offer,
+    .shop-info {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .shop-introduction {
+        width: 100%;
+    }
+
+    .shop-introduction h2 {
+        font-size: 30px;
+    }
+
+    .shop-description-image {
+        float: none;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        margin: 0 0 25px;
+    }
+
+    .shop-introduction p {
+        font-size: 16px;
+    }
+
+    .menu-section .menu-grid {
+        grid-template-columns: 1fr !important;
+        gap: 30px;
+    }
+
+    .menu-card > img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .menu-content {
+        padding: 25px;
+    }
+
+    .menu-content h3 {
+        font-size: 22px;
+    }
+
+    .story {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .story-content p {
+        font-size: 16px;
+    }
+
+    .collaboration-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .collaboration-card {
+        padding: 27px;
+    }
+
+    .collaboration-card h3 {
+        font-size: 23px;
+    }
+
+    .collaboration-text {
+        font-size: 15px;
+    }
+
+    .shop-info th,
+    .shop-info td {
+        padding: 15px 10px;
+        font-size: 14px;
+    }
+}
