@@ -1782,3 +1782,236 @@ h2 {
         font-size: 16px;
     }
 }
+
+
+
+/* =========================================
+   RECOMMEND PREMIUM LAYOUT
+========================================= */
+
+.menu-section {
+    background: #eee5d8;
+    padding: 140px 0 160px;
+}
+
+.menu-section .section-inner {
+    width: 94%;
+    max-width: 1600px;
+}
+
+/* 見出し */
+.recommend-heading {
+    margin-bottom: 55px;
+}
+
+.recommend-heading h2 {
+    font-size: 50px;
+    color: #42362b;
+    margin-bottom: 18px;
+}
+
+.recommend-heading .section-description {
+    font-size: 19px;
+    color: #746658;
+}
+
+/* 3列 */
+.menu-section .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    align-items: stretch;
+}
+
+/* カード */
+.recommend-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fffaf2;
+    border: 1px solid #dfd1bd;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(75, 54, 32, .07);
+    transition: transform .35s, box-shadow .35s;
+}
+
+.recommend-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 17px 35px rgba(75, 54, 32, .13);
+}
+
+/* 写真エリア */
+.recommend-photo {
+    position: relative;
+    width: 100%;
+    height: 310px;
+    overflow: hidden;
+    background: #e8dfd2;
+}
+
+.recommend-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s;
+}
+
+.recommend-card:hover .recommend-photo img {
+    transform: scale(1.04);
+}
+
+/* 写真番号 */
+.photo-number {
+    position: absolute;
+    bottom: 15px;
+    right: 18px;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: #fffaf2;
+    text-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+
+/* カード内 */
+.recommend-card .menu-content {
+    flex: 1;
+    padding: 35px 32px 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 英字 */
+.recommend-card .menu-number {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #a77b32;
+    margin-bottom: 12px;
+}
+
+/* 見出し */
+.recommend-card h3 {
+    font-size: 28px;
+    line-height: 1.5;
+    color: #40372e;
+    margin: 0 0 14px;
+}
+
+/* 説明文 */
+.card-description {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #766858;
+    margin: 0 0 24px;
+}
+
+/* 商品一覧 */
+.recommend-products {
+    border-top: 1px solid #e4d9c9;
+    margin-top: auto;
+}
+
+/* 商品1行 */
+.recommend-product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 0;
+    border-bottom: 1px solid #e9e0d4;
+}
+
+/* 商品名 */
+.product-name {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #44392e;
+}
+
+/* 価格 */
+.product-price {
+    flex-shrink: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #a77b32;
+    white-space: nowrap;
+}
+
+/* カード下部 */
+.card-footer {
+    margin: 25px 0 0;
+    padding-top: 17px;
+    border-top: 1px solid #e4d9c9;
+    font-size: 14px;
+    color: #9b8264;
+    letter-spacing: .05em;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .menu-section .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .recommend-photo {
+        height: 280px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .menu-section {
+        padding: 85px 0;
+    }
+
+    .menu-section .section-inner {
+        width: 92%;
+    }
+
+    .recommend-heading {
+        margin-bottom: 35px;
+    }
+
+    .recommend-heading h2 {
+        font-size: 34px;
+    }
+
+    .recommend-heading .section-description {
+        font-size: 16px;
+    }
+
+    .menu-section .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .recommend-photo {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .recommend-card .menu-content {
+        padding: 28px 24px;
+    }
+
+    .recommend-card h3 {
+        font-size: 25px;
+    }
+
+    .product-name {
+        font-size: 17px;
+    }
+
+    .product-price {
+        font-size: 16px;
+    }
+}
