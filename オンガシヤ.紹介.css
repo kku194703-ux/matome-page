@@ -1095,3 +1095,109 @@ h2 {
         font-size: 14px;
     }
 }
+
+
+
+/* =========================================
+   WARM DESIGN & LARGE SHOP PHOTO
+========================================= */
+
+/* 全体の背景を温かい色に */
+body {
+    background: #f7f1e7;
+    color: #40382f;
+}
+
+/* 店舗紹介セクション */
+.intro {
+    background: #f7f1e7;
+    padding: 130px 0;
+}
+
+/* 店舗紹介エリアを拡大 */
+.shop-introduction {
+    width: 96%;
+    max-width: 1550px;
+    margin: 60px auto 0;
+}
+
+/* 外観写真を約2倍に */
+.shop-description-image {
+    float: left;
+    width: 900px;
+    height: 600px;
+    margin: 0 45px 30px 0;
+    overflow: hidden;
+}
+
+/* 写真を綺麗に表示 */
+.shop-description-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* 店舗紹介の文章 */
+.shop-introduction p {
+    font-size: 19px;
+    line-height: 2.2;
+    color: #50463b;
+}
+
+/* 見出し */
+.shop-introduction h2 {
+    font-size: 46px;
+    color: #44382d;
+}
+
+/* おすすめセクション */
+.menu-section {
+    background: #eee5d8;
+}
+
+/* ストーリー */
+.story {
+    background: #faf5ec;
+}
+
+/* コラボレーション */
+.offer {
+    background: linear-gradient(
+        120deg,
+        #eee3d2,
+        #faf4e9,
+        #e9ddca
+    );
+}
+
+/* 店舗情報 */
+.shop-info {
+    background: #f7f1e7;
+}
+
+/* カード */
+.menu-card {
+    background: #fffaf2;
+    border-color: #e5d8c5;
+}
+
+/* スマートフォン */
+@media (max-width: 768px) {
+
+    .shop-description-image {
+        float: none;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        margin: 0 0 25px;
+    }
+
+    .shop-introduction h2 {
+        font-size: 30px;
+    }
+
+    .shop-introduction p {
+        font-size: 16px;
+    }
+}
