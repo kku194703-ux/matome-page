@@ -1201,3 +1201,287 @@ body {
         font-size: 16px;
     }
 }
+
+
+
+
+
+/* ==========================================
+   PREMIUM LARGE LAYOUT
+   全体ワイド化・大型化
+========================================== */
+
+/* 基本 */
+body {
+    font-size: 18px;
+    background: #f6efe3;
+    color: #40372e;
+}
+
+/* コンテンツ幅 */
+.section-inner {
+    width: 94%;
+    max-width: 1600px;
+}
+
+/* 共通見出し */
+h2 {
+    font-size: clamp(40px, 3.5vw, 54px);
+    line-height: 1.5;
+    margin-bottom: 35px;
+}
+
+/* ヘッダー */
+.header-inner {
+    max-width: 1650px;
+    padding: 30px 4%;
+}
+
+.logo {
+    font-size: 28px;
+}
+
+.header-nav {
+    gap: 45px;
+}
+
+.header-nav a {
+    font-size: 16px;
+}
+
+/* メインビジュアル */
+.hero {
+    height: 780px;
+    min-height: 650px;
+}
+
+.hero-content {
+    max-width: 1400px;
+    width: 90%;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 5.5vw, 76px);
+}
+
+.hero-description {
+    font-size: 20px;
+    line-height: 2.2;
+}
+
+/* 店舗紹介 */
+.intro {
+    padding: 160px 0;
+    background: #f6efe3;
+}
+
+.shop-introduction {
+    width: 96%;
+    max-width: 1600px;
+    margin: 75px auto 0;
+}
+
+.shop-introduction h2 {
+    font-size: 52px;
+    margin-bottom: 40px;
+}
+
+/* 外観写真 */
+.shop-description-image {
+    width: min(58%, 900px);
+    height: 620px;
+    margin: 0 50px 35px 0;
+}
+
+.shop-introduction p {
+    font-size: 20px;
+    line-height: 2.3;
+}
+
+/* おすすめ */
+.menu-section {
+    padding: 145px 0 160px;
+    background: #eee3d3;
+}
+
+.menu-section .menu-grid {
+    gap: 35px;
+}
+
+.menu-card > img {
+    aspect-ratio: 4 / 3;
+}
+
+.menu-content {
+    padding: 35px;
+}
+
+.menu-content h3 {
+    font-size: 27px;
+}
+
+.menu-content > p:not(.menu-number):not(.price) {
+    font-size: 17px;
+    line-height: 2.2;
+}
+
+.menu-number {
+    font-size: 13px;
+}
+
+/* ストーリー */
+.story {
+    padding-top: 150px;
+    padding-bottom: 150px;
+    gap: 85px;
+    background: #faf5ec;
+}
+
+.story-content p {
+    font-size: 19px;
+    line-height: 2.3;
+}
+
+/* コラボレーション */
+.offer {
+    padding: 145px 30px;
+    background: linear-gradient(
+        120deg,
+        #e9ddca,
+        #faf4e9,
+        #e6d8c5
+    );
+}
+
+.offer-inner {
+    max-width: 1350px;
+}
+
+.collaboration-grid {
+    gap: 35px;
+}
+
+.collaboration-card {
+    padding: 45px;
+}
+
+.collaboration-card h3 {
+    font-size: 30px;
+}
+
+.collaboration-text {
+    font-size: 18px;
+    line-height: 2.3;
+}
+
+/* 店舗情報 */
+.shop-info {
+    padding-top: 145px;
+    padding-bottom: 145px;
+    background: #f6efe3;
+}
+
+.shop-info th,
+.shop-info td {
+    padding: 27px;
+    font-size: 18px;
+}
+
+/* フッター */
+.footer {
+    padding: 65px 5%;
+}
+
+/* ==========================================
+   スマートフォン
+========================================== */
+
+@media (max-width: 768px) {
+
+    .section-inner {
+        width: 92%;
+    }
+
+    .hero {
+        height: 520px;
+        min-height: 460px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    h2 {
+        font-size: 34px;
+    }
+
+    .intro,
+    .menu-section,
+    .offer,
+    .shop-info {
+        padding: 85px 0;
+    }
+
+    .shop-introduction {
+        width: 100%;
+        margin-top: 40px;
+    }
+
+    .shop-introduction h2 {
+        font-size: 32px;
+    }
+
+    .shop-description-image {
+        float: none;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        margin: 0 0 30px;
+    }
+
+    .shop-introduction p {
+        font-size: 17px;
+        line-height: 2;
+    }
+
+    .menu-section .menu-grid {
+        grid-template-columns: 1fr !important;
+        gap: 30px;
+    }
+
+    .menu-content {
+        padding: 28px;
+    }
+
+    .menu-content h3 {
+        font-size: 24px;
+    }
+
+    .story {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 85px 0;
+    }
+
+    .collaboration-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .collaboration-card {
+        padding: 28px;
+    }
+
+    .collaboration-card h3 {
+        font-size: 24px;
+    }
+
+    .collaboration-text {
+        font-size: 16px;
+    }
+
+    .shop-info th,
+    .shop-info td {
+        padding: 15px 10px;
+        font-size: 14px;
+    }
+}
