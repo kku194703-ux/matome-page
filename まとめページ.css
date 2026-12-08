@@ -1755,3 +1755,44 @@ body .partner-banner .section-label {
         height: 220px !important;
     }
 }
+
+
+
+
+.benefit-circle {
+  width: 180px;
+  height: 180px;
+  border: 2px solid #c9a45f;
+  border-radius: 50%;
+  background: #171717;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  gap: 12px;
+  transition: 0.4s;
+}
+
+.benefit-circle span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #c9a45f;
+}
+
+.benefit-circle strong {
+  font-size: 20px;
+}
+
+.benefit-circle small {
+  font-size: 10px;
+  color: #c9a45f;
+}
+
+.benefit-circle:hover {
+  background: #c9a45f;
+  color: #111;
+  transform: scale(1.12) rotate(-5deg);
+  box-shadow: 0 0 30px #c9a45f88;
+}
