@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700;900&display=swap');
+:root{--bg:#090811;--panel:#151321;--ink:#f7f0e6;--muted:#b8aec4;--gold:#d9bd83;--violet:#9b83c8;--line:#ffffff24;--serif:'Noto Serif JP',serif;--en:'Cormorant Garamond',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);letter-spacing:.07em;line-height:1.9;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.ambient{position:fixed;z-index:-1;border-radius:50%;filter:blur(100px);pointer-events:none;opacity:.22}.ambient-one{width:420px;height:420px;top:8%;left:-180px;background:#5c3c91}.ambient-two{width:480px;height:480px;right:-230px;top:48%;background:#8c5b75}
+.site-header{height:86px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#090811dc;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{font-size:32px;color:var(--gold)}.brand small,.brand strong{display:block}.brand small{font:12px var(--en);letter-spacing:.2em;color:var(--gold)}.brand strong{font:600 20px var(--serif);letter-spacing:.18em}.nav{display:flex;gap:36px}.nav a{font:14px var(--en);letter-spacing:.16em;color:#d8d0df;transition:.3s}.nav a:hover{color:var(--gold)}.menu-toggle{display:none}
+.hero{min-height:790px;position:relative;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 75% 48%,#44304d70,transparent 42%),linear-gradient(90deg,#090811 0%,#090811ed 43%,#09081166 100%)}.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff9 1px,transparent 1px);background-size:78px 78px;opacity:.18;mask-image:linear-gradient(90deg,transparent,#000)}.hero-content{position:relative;z-index:2;width:min(1180px,100%);margin:auto;padding:110px 6%}.eyebrow{font:13px var(--en);letter-spacing:.24em;color:var(--gold);margin:0 0 22px}.hero .eyebrow{display:flex;align-items:center;gap:13px}.hero .eyebrow span{width:28px;height:1px;background:var(--gold)}.hero-kicker{font-size:13px;color:#d3c6d9;letter-spacing:.2em}.hero h1{font:600 clamp(52px,7vw,94px)/1.55 var(--serif);letter-spacing:.16em;margin:24px 0}.hero h1 em,.closing h2 em{font-style:normal;color:var(--gold)}.hero-copy{font-size:14px;line-height:2.5;color:#c8bfd0}.primary-link{display:inline-flex;align-items:center;gap:40px;margin-top:34px;padding:15px 25px;border:1px solid #cbb17c;color:var(--gold);font-size:13px;transition:.35s}.primary-link:hover{background:var(--gold);color:#17121b;box-shadow:0 0 35px #d9bd8340}.primary-link span{font-size:18px}.moon-orbit{position:absolute;width:min(43vw,560px);aspect-ratio:1;right:7%;top:50%;transform:translateY(-50%);border:1px solid #d9bd8344;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 90px #ffffff05,0 0 100px #9b83c822;display:grid;place-items:center;animation:orbit 30s linear infinite}.moon{width:45%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff8df,#c9ae82 40%,#64516c 72%,#201b2b);box-shadow:0 0 70px #e3c99b55;position:relative}.moon:after{content:"";position:absolute;width:100%;height:100%;border-radius:50%;background:var(--bg);transform:translate(27%,-8%)}.orbit-label{position:absolute;bottom:8%;font:12px var(--en);letter-spacing:.3em;color:#b7a5c4}.hero-stars{position:absolute;right:16%;top:17%;color:#d9bd83;line-height:3;letter-spacing:1em;opacity:.55}.hero-bottom{position:absolute;bottom:28px;left:6%;right:6%;display:flex;align-items:center;gap:20px;color:#93899e;font:11px var(--en);letter-spacing:.2em}.hero-bottom i{height:1px;flex:1;background:var(--line)}
+.section{max-width:1200px;margin:auto;padding:130px 6%}.section-heading{text-align:center;margin-bottom:65px}.section-heading h2{font:500 clamp(28px,4vw,43px) var(--serif);letter-spacing:.17em;margin:0 0 15px}.section-heading>p:not(.eyebrow){font-size:13px;color:var(--muted);margin:0}.heading-symbol{display:block;color:var(--gold);font-size:24px;margin-top:23px}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}.intro-visual{padding:25px;border:1px solid #cbb17c55;position:relative}.intro-visual:before,.intro-visual:after{content:"";position:absolute;width:55px;height:55px;border-color:var(--gold);border-style:solid}.intro-visual:before{top:10px;left:10px;border-width:1px 0 0 1px}.intro-visual:after{bottom:10px;right:10px;border-width:0 1px 1px 0}.visual-frame{min-height:390px;background:radial-gradient(circle at 50% 45%,#80648d,#272033 42%,#100e19 75%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:25px;color:#d9bd83}.visual-top,.visual-bottom{font:12px var(--en);letter-spacing:.22em}.visual-moon{font-size:150px;text-shadow:0 0 55px #e4c99a88;line-height:1.4}.intro-copy .small-cap{font:12px var(--en);color:var(--gold);letter-spacing:.25em}.intro-copy h3{font:500 32px/1.8 var(--serif);letter-spacing:.12em;margin:14px 0 25px}.intro-copy>p:not(.small-cap){font-size:13px;color:#c5bdcc;line-height:2.5}.signature{text-align:right;margin-top:25px;color:var(--gold);font:italic 22px var(--en);letter-spacing:.15em}
+.fortune-section{max-width:none;background:linear-gradient(180deg,#100e19,#15111e 50%,#100e19);border-block:1px solid var(--line)}.fortune-section>.section-heading,.fortune-grid{max-width:1080px;margin-left:auto;margin-right:auto}.fortune-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.fortune-card{position:relative;min-height:370px;padding:38px 30px;border:1px solid #ffffff25;background:linear-gradient(145deg,#ffffff0b,#ffffff02);transition:.4s;overflow:hidden}.fortune-card:hover{transform:translateY(-9px);border-color:#cbb17c99;box-shadow:0 20px 50px #0005}.fortune-card.featured{background:linear-gradient(145deg,#59446655,#ffffff04);border-color:#cbb17c66}.card-number{position:absolute;right:25px;top:20px;font:20px var(--en);color:#a99bb5}.card-icon{font-size:44px;color:var(--gold);margin:15px 0}.card-en{font:12px var(--en);letter-spacing:.2em;color:#b49bc9}.fortune-card h3{font-size:22px;font-weight:500;letter-spacing:.12em}.fortune-card>p:not(.card-en){font-size:12px;color:#c2b9cc;line-height:2.3;min-height:90px}.fortune-card>a{display:inline-flex;gap:22px;align-items:center;margin-top:17px;padding-bottom:6px;border-bottom:1px solid #cbb17c88;color:var(--gold);font-size:12px}.fortune-card>a b{font-size:17px}
+.oracle-section{padding:125px 6%;background:radial-gradient(ellipse at 50% 30%,#3a2b4d 0%,#100e19 58%)}.oracle-inner{max-width:1000px;margin:auto}.oracle-stage{max-width:780px;margin:auto;padding:45px 35px;border:1px solid #cbb17c66;background:#09081170;text-align:center;box-shadow:0 25px 80px #0006}.oracle-hint{font-size:13px;color:#d0c5d8}.cards{display:flex;justify-content:center;gap:22px;margin:32px 0 42px}.oracle-card{width:145px;height:220px;border:1px solid #d9bd83;background:linear-gradient(145deg,#33263e,#110e1b);color:var(--gold);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;box-shadow:inset 0 0 0 6px #ffffff08,0 15px 35px #0008;transition:.35s;position:relative}.oracle-card:before{content:"";position:absolute;inset:9px;border:1px solid #d9bd8355}.oracle-card span{font-size:45px}.oracle-card small{font:12px var(--en);letter-spacing:.2em}.oracle-card:hover{transform:translateY(-13px) rotate(-2deg);background:linear-gradient(145deg,#665075,#21182c)}.oracle-card.selected{transform:translateY(-16px) scale(1.04);background:linear-gradient(145deg,#80668b,#30233b);box-shadow:0 0 35px #d9bd8344}.oracle-card:disabled{cursor:default}.result-label{font:12px var(--en);letter-spacing:.25em;color:var(--gold)}.reading-result h3{font-size:21px;font-weight:500;letter-spacing:.12em}.reading-result>p:not(.result-label){font-size:13px;color:#c9c0d0;line-height:2.2}.text-button{margin-top:15px;border:0;border-bottom:1px solid var(--gold);background:none;color:var(--gold);padding:8px 0;cursor:pointer;font-size:12px}.disclaimer{text-align:center;font-size:10px;color:#8f8499;margin-top:25px}
+.closing{padding-top:100px;padding-bottom:130px}.closing-box{text-align:center;padding:80px 25px;border:1px solid #cbb17c55;background:radial-gradient(ellipse at center,#3c2c4a,#15111e 68%);position:relative}.closing-box:before,.closing-box:after{content:"✧";position:absolute;color:#cbb17c77;font-size:35px}.closing-box:before{top:25px;left:30px}.closing-box:after{bottom:25px;right:30px}.closing h2{font:500 clamp(25px,4vw,39px)/1.9 var(--serif);letter-spacing:.12em}.closing-box>p:not(.eyebrow){font-size:13px;color:#c5bdcc}.closing-box small{display:block;margin-top:22px;color:#8e8497;font-size:10px}.footer{text-align:center;padding:55px 20px 35px;background:#07060c;border-top:1px solid var(--line)}.footer-brand{font-size:25px;color:var(--gold);letter-spacing:.2em}.footer p{font:12px var(--en);letter-spacing:.2em;color:#9b8da8}.footer small{font:10px var(--en);color:#746a7c;letter-spacing:.15em}.back-top{position:fixed;right:22px;bottom:22px;width:44px;height:44px;display:grid;place-items:center;border:1px solid #cbb17c88;background:#171321;color:var(--gold);opacity:0;visibility:hidden;transition:.3s}.back-top.show{opacity:1;visibility:visible}.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:translateY(0)}@keyframes orbit{to{transform:translateY(-50%) rotate(360deg)}}
+@media(max-width:800px){.site-header{height:72px;padding:0 20px}.menu-toggle{display:flex;width:42px;height:42px;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:1px solid var(--line);background:transparent}.menu-toggle i{width:18px;height:1px;background:var(--gold)}.nav{display:none;position:absolute;top:72px;left:0;right:0;padding:15px 25px 22px;background:#0c0a14f7;flex-direction:column;gap:0}.nav.open{display:flex}.nav a{padding:13px 0;border-bottom:1px solid var(--line)}.hero{min-height:730px}.hero-content{padding:100px 8%}.hero h1{font-size:clamp(43px,10vw,68px)}.moon-orbit{width:65vw;right:-25%;top:57%;opacity:.45}.hero-stars{right:12%;top:10%}.section{padding:90px 7%}.intro-grid{grid-template-columns:1fr;gap:40px}.visual-frame{min-height:300px}.visual-moon{font-size:110px}.fortune-grid{grid-template-columns:1fr;max-width:500px}.fortune-card{min-height:310px}.fortune-card>p:not(.card-en){min-height:0}.oracle-section{padding:90px 5%}.oracle-stage{padding:35px 15px}.oracle-card{width:29%;height:175px}.oracle-card span{font-size:34px}.cards{gap:10px}.closing-box{padding:65px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.profile-strip{display:grid;grid-template-columns:260px 1fr;gap:55px;align-items:center;padding-top:20px;padding-bottom:110px}
+.profile-photo{width:240px;height:240px;border-radius:50%;padding:9px;border:1px solid #d9bd8399;box-shadow:0 0 55px #9b83c833;margin:auto;overflow:hidden;background:#171321}
+.profile-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile-text .small-cap{font:12px var(--en);color:var(--gold);letter-spacing:.25em}
+.profile-text h3{font:500 clamp(25px,3vw,36px)/1.8 var(--serif);letter-spacing:.12em;margin:10px 0 20px}
+.profile-text>p:not(.small-cap){font-size:13px;color:#c5bdcc;line-height:2.4}
+@media(max-width:800px){.profile-strip{grid-template-columns:1fr;gap:25px;padding-top:0}.profile-photo{width:190px;height:190px}}
+
+
+/* ===== PSYCHEDELIC COLOR UPDATE ===== */
+:root{
+  --bg:#09051b;--panel:#17102d;--ink:#fff8ff;--muted:#d4c3ed;
+  --gold:#ffe66d;--violet:#c45cff;--line:#ffffff35;
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(255,48,180,.28),transparent 32%),
+    radial-gradient(ellipse at 88% 28%,rgba(0,229,255,.22),transparent 30%),
+    radial-gradient(ellipse at 52% 82%,rgba(157,65,255,.26),transparent 36%),
+    #09051b;
+}
+body::before{
+  content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;opacity:.26;
+  background:conic-gradient(from 0deg,transparent 0 12%,#ff39b8 18%,transparent 25%,#28e7ff 34%,transparent 43%,#a855f7 55%,transparent 66%,#ffe66d 76%,transparent 88%);
+  filter:blur(95px);animation:psychedelicDrift 26s linear infinite;
+}
+@keyframes psychedelicDrift{to{transform:rotate(360deg)}}
+.ambient{
+  background:
+    radial-gradient(circle at 30% 40%,#ff3cac55,transparent 34%),
+    radial-gradient(circle at 72% 55%,#00e5ff44,transparent 35%),
+    radial-gradient(circle at 50% 80%,#a855f744,transparent 40%);
+}
+header,.site-header,.header{background:rgba(10,5,28,.78)!important;border-bottom:1px solid #ff72d755!important;backdrop-filter:blur(18px)}
+.hero,.hero-section{
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(165,65,255,.28),transparent 48%),
+    radial-gradient(ellipse at 18% 75%,rgba(255,52,170,.18),transparent 35%);
+}
+h1,h2,h3,.section-title{
+  text-shadow:0 0 22px #c45cff66,0 0 42px #ff3cac33;
+}
+.hero h1 em,.hero h1 span,.accent,.gold{
+  background:linear-gradient(100deg,#ff5bc8,#ffe66d,#52f4ff,#c77dff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+button,.btn,.primary-link,.cta,.oracle-card{
+  border-color:#ff8be8!important;
+  box-shadow:0 0 18px #f04ec455, inset 0 0 18px #8a42ff22;
+}
+button:hover,.btn:hover,.primary-link:hover,.cta:hover,.oracle-card:hover{
+  box-shadow:0 0 25px #ff4fc9aa,0 0 48px #36e8ffaa;
+  transform:translateY(-3px);
+}
+.card,.service-card,.fortune-card,.oracle-card,.feature-card{
+  background:linear-gradient(145deg,rgba(255,61,184,.13),rgba(74,38,140,.25) 48%,rgba(0,218,255,.09))!important;
+  border:1px solid #d879ff66!important;
+  box-shadow:0 12px 45px #05000f88,0 0 24px #bd4dff22;
+  backdrop-filter:blur(12px);
+}
+.profile-photo{
+  border:2px solid transparent!important;
+  background:linear-gradient(#17102d,#17102d) padding-box,linear-gradient(135deg,#ff4db8,#ffe66d,#38eaff,#a855f7) border-box!important;
+  box-shadow:0 0 35px #ff3cac55,0 0 65px #39dfff33!important;
+}
+section{position:relative}
+.section::after{
+  content:"✦   ✧   ✦";display:block;text-align:center;letter-spacing:1.1em;
+  color:#ff91df;opacity:.45;font-size:12px;margin-top:42px;
+}
+a{transition:all .25s ease}
+a:hover{color:#ffe66d}
+::selection{background:#ff4db8;color:#16051f}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+
+
+
+/* ===== TAROT READING EFFECT ===== */
+
+.oracle-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+.oracle-card.revealed {
+  animation: tarotReveal .8s ease both;
+  background:
+    radial-gradient(circle at center, #8b5bb5 0%, #30203f 60%, #110d1b 100%) !important;
+  border-color: #ffe66d !important;
+  box-shadow:
+    0 0 25px #ff4fc9aa,
+    0 0 55px #36e8ff66,
+    inset 0 0 25px #ffe66d33 !important;
+}
+
+.oracle-card.revealed::before {
+  border-color: #ffe66d99;
+}
+
+.oracle-card .tarot-symbol {
+  font-size: 55px;
+  color: #ffe66d;
+  text-shadow: 0 0 25px #ffe66d;
+}
+
+.oracle-card .tarot-name {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: #fff8ff;
+  letter-spacing: .12em;
+}
+
+.oracle-card .tarot-en {
+  font-size: 10px;
+  color: #ffe66d;
+  letter-spacing: .1em;
+  text-align: center;
+}
+
+@keyframes tarotReveal {
+  0% {
+    transform: rotateY(0deg) scale(1);
+    filter: brightness(1);
+  }
+  45% {
+    transform: rotateY(90deg) scale(1.08);
+    filter: brightness(2);
+  }
+  100% {
+    transform: rotateY(360deg) scale(1.04);
+    filter: brightness(1.2);
+  }
+}
+
+/* 鑑定結果の詳細 */
+
+.result-details {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 30px auto 10px;
+  max-width: 570px;
+  text-align: left;
+}
+
+.result-detail {
+  padding: 17px 20px;
+  border: 1px solid #d879ff66;
+  background: linear-gradient(120deg, #ff3cac18, #38eaff12);
+  box-shadow: 0 0 20px #a855f722;
+  animation: resultAppear .7s ease both;
+}
+
+.result-detail p {
+  margin: 0 0 7px;
+  color: #ffe66d;
+  font-size: 13px;
+  letter-spacing: .12em;
+}
+
+.result-detail span {
+  color: #fff8ff;
+  font-size: 12px;
+  line-height: 2;
+}
+
+@keyframes resultAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.oracle-card:disabled {
+  opacity: 1;
+}
+
+@media(max-width:600px) {
+  .oracle-card {
+    height: 165px;
+  }
+
+  .oracle-card .tarot-name {
+    font-size: 13px;
+  }
+
+  .oracle-card .tarot-symbol {
+    font-size: 42px;
+  }
+
+  .result-detail {
+    padding: 14px;
+  }
+}
+
