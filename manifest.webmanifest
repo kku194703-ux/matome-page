@@ -1,16 +1,15 @@
-
 {
-  "id": "./アプリ.html",
-  "name": "もみほぐし処 心乃花",
-  "short_name": "心乃花",
-  "description": "日常を離れて、心と身体に花ひらく癒やしのひとときを。",
+  "id": "./占いスマイルスイッチ.html",
+  "name": "スマイルスイッチ｜タロット・数秘カウンセリング",
+  "short_name": "スマイルスイッチ",
+  "description": "タロット・マヤ暦・個性数秘であなた本来の流れを読み解くスマイルスイッチ。",
   "lang": "ja",
-  "start_url": "./アプリ.html",
+  "start_url": "./占いスマイルスイッチ.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#29201f",
-  "theme_color": "#29201f",
+  "orientation": "any",
+  "background_color": "#09051b",
+  "theme_color": "#09051b",
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -23,12 +22,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }
