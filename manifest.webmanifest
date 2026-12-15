@@ -1,10 +1,11 @@
+
 {
-  "id": "./",
+  "id": "./アプリ.html",
   "name": "もみほぐし処 心乃花",
   "short_name": "心乃花",
   "description": "日常を離れて、心と身体に花ひらく癒やしのひとときを。",
   "lang": "ja",
-  "start_url": "./",
+  "start_url": "./アプリ.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
