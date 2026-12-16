@@ -1848,3 +1848,73 @@ body .partner-banner .section-label {
         font-size: 11px;
     }
 }
+
+
+/* =========================
+   TIKTOK LINK
+========================= */
+
+.footer-tiktok {
+    width: 100%;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.tiktok-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 22px 30px;
+    color: #fff;
+    text-decoration: none;
+    background: #151515;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: .4s ease;
+}
+
+.tiktok-icon {
+    font-size: 42px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 3px 2px #00e5ee, -3px -2px #ff315b;
+}
+
+.tiktok-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tiktok-text small {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #aaa;
+}
+
+.tiktok-text strong {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.tiktok-arrow {
+    margin-left: auto;
+    font-size: 25px;
+    transition: .3s;
+}
+
+.tiktok-link:hover {
+    background: #242424;
+    border-color: #00d9e9;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,217,233,.15);
+}
+
+.tiktok-link:hover .tiktok-arrow {
+    transform: translate(5px,-5px);
+}
+
+@media(max-width:600
