@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY DIARY</title>
+<link rel="stylesheet" href="情報blog.css">
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div class="mouse-glow" id="mouseGlow"></div>
+<div class="top-progress" id="topProgress"></div>
+
+<header>
+    <div class="header-inner">
+        <h1>MY <span>DIARY.</span></h1>
+        <nav>
+            <a href="#diary">日記一覧</a>
+            <a href="#write" class="nav-write">＋ 日記を書く</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- 日記を書く -->
+    <section id="write" class="write-section">
+        <div class="section-label">WRITE YOUR STORY</div>
+        <h2>今日の出来事を、<span>書き残そう。</span></h2>
+
+        <div class="write-form">
+
+            <input type="text" id="title"
+                placeholder="タイトルを入力してください">
+
+            <input type="date" id="date">
+
+            <textarea id="content"
+                placeholder="今日はどんな一日でしたか？"></textarea>
+
+            <div class="form-bottom">
+                <span id="counter">0文字</span>
+
+                <div>
+                    <button type="button" id="cancel"
+                        onclick="cancelEdit()" hidden>
+                        キャンセル
+                    </button>
+
+                    <button type="button" class="save-button"
+                        onclick="saveDiary()">
+                        <span id="saveText">日記を保存する</span>
+                        <span class="save-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 日記一覧 -->
+    <section id="diary" class="diary-section">
+
+        <div class="diary-heading">
+            <div>
+                <div class="section-label">YOUR MEMORIES</div>
+                <h2>日記一覧</h2>
+            </div>
+
+            <div class="diary-count">
+                <span id="diaryCount">0</span>
+                <small>ENTRIES</small>
+            </div>
+        </div>
+
+        <div id="diaryList"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>MY DIARY <span>— YOUR DAILY RECORD</span></p>
+</footer>
+
+
+<script>
+
+// =====================================
+// 基本設定
+// =====================================
+
+let diaries = JSON.parse(localStorage.getItem("diaries")) || [];
+let editId = null;
+
+const titleInput = document.getElementById("title");
+const dateInput = document.getElementById("date");
+const contentInput = document.getElementById("content");
+const diaryList = document.getElementById("diaryList");
+const counter = document.getElementById("counter");
+
+dateInput.value = new Date().toISOString().slice(0, 10);
+
+
+// =====================================
+// マウス追従エフェクト
+// =====================================
+
+const mouseGlow = document.getElementById("mouseGlow");
+
+document.addEventListener("mousemove", (e) => {
+    mouseGlow.style.left = e.clientX + "px";
+    mouseGlow.style.top = e.clientY + "px";
+});
+
+
+// =====================================
+// スクロール進行バー
+// =====================================
+
+window.addEventListener("scroll", () => {
+
+    const height =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = height > 0
+        ? window.scrollY / height * 100
+        : 0;
+
+    document.getElementById("topProgress").style.width =
+        progress + "%";
+
+});
+
+
+// =====================================
+// 文字数カウント
+// =====================================
+
+contentInput.addEventListener("input", () => {
+
+    counter.textContent =
+        contentInput.value.length + "文字";
+
+    counter.classList.add("count-active");
+
+    clearTimeout(window.countTimer);
+
+    window.countTimer = setTimeout(() => {
+        counter.classList.remove("count-active");
+    }, 300);
+
+});
+
+
+// =====================================
+// 日記保存
+// =====================================
+
+function saveDiary() {
+
+    const title = titleInput.value.trim();
+    const date = dateInput.value;
+    const content = contentInput.value.trim();
+
+    if (!title || !date || !content) {
+        showMessage("入力内容を確認してください");
+        shakeForm();
+        return;
+    }
+
+    const isEdit = editId !== null;
+
+    if (isEdit) {
+
+        const diary = diaries.find(item => item.id === editId);
+
+        if (!diary) return;
+
+        diary.title = title;
+        diary.date = date;
+        diary.content = content;
+
+    } else {
+
+        diaries.push({
+            id: Date.now(),
+            title,
+            date,
+            content
+        });
+
+    }
+
+    localStorage.setItem("diaries", JSON.stringify(diaries));
+
+    cancelEdit();
+    showDiaries();
+
+    showMessage(
+        isEdit ? "日記を更新しました！" : "日記を保存しました！"
+    );
+
+    createParticles();
+    screenFlash();
+
+}
+
+
+// =====================================
+// 赤いパーティクル演出
+// =====================================
+
+function createParticles() {
+
+    const colors = [
+        "#ff303b",
+        "#ffffff",
+        "#ff6570",
+        "#a91524"
+    ];
+
+    for (let i = 0; i < 45; i++) {
+
+        const particle = document.createElement("span");
+
+        particle.className = "particle";
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 60 + Math.random() * 200;
+
+        particle.style.setProperty(
+            "--x",
+            Math.cos(angle) * distance + "px"
+        );
+
+        particle.style.setProperty(
+            "--y",
+            Math.sin(angle) * distance + "px"
+        );
+
+        particle.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        particle.style.left = "50%";
+        particle.style.top = "50%";
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 1000);
+
+    }
+
+}
+
+
+// =====================================
+// 画面フラッシュ
+// =====================================
+
+function screenFlash() {
+
+    const flash = document.createElement("div");
+
+    flash.className = "screen-flash";
+
+    document.body.appendChild(flash);
+
+    setTimeout(() => flash.remove(), 500);
+
+}
+
+
+// =====================================
+// 入力フォーム揺れ
+// =====================================
+
+function shakeForm() {
+
+    const form = document.querySelector(".write-form");
+
+    form.classList.remove("shake");
+
+    void form.offsetWidth;
+
+    form.classList.add("shake");
+
+    setTimeout(() => form.classList.remove("shake"), 500);
+
+}
+
+
+// =====================================
+// 日記一覧表示
+// =====================================
+
+function showDiaries() {
+
+    diaryList.innerHTML = "";
+
+    document.getElementById("diaryCount").textContent =
+        diaries.length;
+
+    if (diaries.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty-message";
+
+        empty.textContent =
+            "まだ日記はありません。最初の一ページを書いてみましょう。";
+
+        diaryList.appendChild(empty);
+
+        return;
+    }
+
+    const sorted = [...diaries].sort(
+        (a, b) => b.date.localeCompare(a.date)
+    );
+
+    sorted.forEach((item, index) => {
+
+        const card = document.createElement("article");
+
+        card.className = "diary-card";
+        card.style.animationDelay = index * 0.1 + "s";
+
+        // 番号
+        const number = document.createElement("div");
+
+        number.className = "card-number";
+
+        number.textContent =
+            String(index + 1).padStart(2, "0");
+
+        // 日付
+        const date = document.createElement("small");
+
+        date.className = "diary-date";
+        date.textContent = item.date;
+
+        // タイトル
+        const heading = document.createElement("h3");
+
+        heading.textContent = item.title;
+
+        const arrow = document.createElement("span");
+
+        arrow.className = "card-arrow";
+        arrow.textContent = "＋";
+
+        heading.appendChild(arrow);
+
+        // 本文
+        const body = document.createElement("div");
+
+        body.className = "diary-content";
+        body.hidden = true;
+
+        const paragraph = document.createElement("p");
+
+        paragraph.textContent = item.content;
+
+        body.appendChild(paragraph);
+
+        // 本文開閉
+        heading.addEventListener("click", () => {
+
+            const opening = body.hidden;
+
+            body.hidden = !opening;
+
+            card.classList.toggle("expanded", opening);
+
+            arrow.textContent = opening ? "−" : "＋";
+
+        });
+
+        // ボタン
+        const actions = document.createElement("div");
+
+        actions.className = "diary-actions";
+
+        const editButton = document.createElement("button");
+
+        editButton.textContent = "EDIT";
+        editButton.onclick = () => editDiary(item.id);
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "DELETE";
+        deleteButton.className = "delete-button";
+
+        deleteButton.onclick = () =>
+            deleteDiary(item.id, card);
+
+        actions.append(editButton, deleteButton);
+
+        card.append(
+            number,
+            date,
+            heading,
+            body,
+            actions
+        );
+
+        diaryList.appendChild(card);
+
+        // 立体マウスエフェクト
+        card.addEventListener("mousemove", (e) => {
+
+            if (window.innerWidth < 700) return;
+
+            const rect = card.getBoundingClientRect();
+
+            const x = (e.clientX - rect.left) / rect.width;
+            const y = (e.clientY - rect.top) / rect.height;
+
+            card.style.transform =
+                `perspective(900px)
+                rotateX(${(0.5 - y) * 5}deg)
+                rotateY(${(x - 0.5) * 5}deg)
+                translateY(-5px)`;
+
+        });
+
+        card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+        });
+
+    });
+
+}
+
+
+// =====================================
+// 日記編集
+// =====================================
+
+function editDiary(id) {
+
+    const item = diaries.find(d => d.id === id);
+
+    if (!item) return;
+
+    titleInput.value = item.title;
+    dateInput.value = item.date;
+    contentInput.value = item.content;
+
+    counter.textContent =
+        item.content.length + "文字";
+
+    editId = id;
+
+    document.getElementById("cancel").hidden = false;
+
+    document.getElementById("saveText").textContent =
+        "変更を保存する";
+
+    document.getElementById("write").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    showMessage("編集モードに切り替えました");
+
+}
+
+
+// =====================================
+// 日記削除
+// =====================================
+
+function deleteDiary(id, card) {
+
+    if (!confirm("この日記を削除しますか？")) return;
+
+    card.classList.add("card-delete");
+
+    setTimeout(() => {
+
+        diaries = diaries.filter(item => item.id !== id);
+
+        localStorage.setItem(
+            "diaries",
+            JSON.stringify(diaries)
+        );
+
+        showDiaries();
+
+        showMessage("日記を削除しました");
+
+    }, 350);
+
+}
+
+
+// =====================================
+// 編集キャンセル
+// =====================================
+
+function cancelEdit() {
+
+    editId = null;
+
+    titleInput.value = "";
+    contentInput.value = "";
+
+    dateInput.value =
+        new Date().toISOString().slice(0, 10);
+
+    counter.textContent = "0文字";
+
+    document.getElementById("cancel").hidden = true;
+
+    document.getElementById("saveText").textContent =
+        "日記を保存する";
+
+}
+
+
+// =====================================
+// ポップアップ通知
+// =====================================
+
+function showMessage(message) {
+
+    const old = document.querySelector(".toast");
+
+    if (old) old.remove();
+
+    const toast = document.createElement("div");
+
+    toast.className = "toast";
+    toast.textContent = message;
+
+    document.body.appendChild(toast);
+
+    requestAnimationFrame(() => {
+        toast.classList.add("show");
+    });
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+        setTimeout(() => toast.remove(), 400);
+
+    }, 2300);
+
+}
+
+
+// =====================================
+// スクロール表示演出
+// =====================================
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll("section").forEach(section => {
+
+    section.classList.add("fade-section");
+
+    observer.observe(section);
+
+});
+
+
+// =====================================
+// 初期表示
+// =====================================
+
+showDiaries();
+
+</script>
+
+</body>
+</html>

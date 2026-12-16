@@ -1,0 +1,669 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #080a0f;
+    color: #f4f5f8;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    overflow-x: hidden;
+}
+
+/* 背景の光 */
+
+.background-glow {
+    position: fixed;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(38, 92, 155, .15), transparent 70%);
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: -2;
+    animation: glowMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+    from { transform: translate(-60%, -5%); }
+    to { transform: translate(-40%, 10%); }
+}
+
+.mouse-glow {
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(70, 145, 255, .08), transparent 70%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* 進行バー */
+
+.top-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, #4caaff, #a28bff, #4be0d0);
+    z-index: 1000;
+    box-shadow: 0 0 15px #4caaff;
+}
+
+/* ヘッダー */
+
+header {
+    background: rgba(8, 10, 15, .85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+    padding: 23px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h1 {
+    font-size: 23px;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+header h1 span {
+    color: #66baff;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #c7ccd5;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #69bdff;
+}
+
+.nav-write {
+    color: #71bdff;
+}
+
+/* メイン */
+
+main {
+    max-width: 900px;
+    margin: 100px auto;
+    padding: 0 25px;
+}
+
+section {
+    margin-bottom: 120px;
+}
+
+.section-label {
+    color: #64baff;
+    letter-spacing: 4px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin: 0 0 35px;
+}
+
+h2 span {
+    color: #71bfff;
+}
+
+/* 入力フォーム */
+
+.write-form {
+    background: linear-gradient(145deg, #171b25, #10131b);
+    border: 1px solid rgba(125, 175, 255, .17);
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    transition: .3s;
+}
+
+.write-form:focus-within {
+    border-color: rgba(100, 185, 255, .6);
+    box-shadow: 0 0 35px rgba(65, 150, 255, .1);
+}
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    background: #0c0f16;
+    border: 1px solid #303746;
+    border-radius: 7px;
+    padding: 17px;
+    margin-bottom: 18px;
+    color: white;
+    font: inherit;
+    outline: none;
+    transition: .3s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #65baff;
+    box-shadow: 0 0 15px rgba(75, 165, 255, .12);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #697282;
+}
+
+input[type="date"] {
+    color-scheme: dark;
+}
+
+textarea {
+    min-height: 230px;
+    resize: vertical;
+    line-height: 1.9;
+}
+
+.form-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#counter {
+    color: #7e8b9e;
+    font-size: 12px;
+    transition: .2s;
+}
+
+#counter.count-active {
+    color: #70c4ff;
+    transform: scale(1.1);
+}
+
+/* ボタン */
+
+button {
+    cursor: pointer;
+    border: 1px solid #394353;
+    background: #202735;
+    color: #dce7f5;
+    padding: 12px 20px;
+    border-radius: 5px;
+    transition: .25s;
+}
+
+button:hover {
+    border-color: #69baff;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.save-button {
+    background: linear-gradient(110deg, #2385d5, #6659c9);
+    border: none;
+    padding: 14px 25px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 5px 25px rgba(48, 130, 225, .25);
+}
+
+.save-button:hover {
+    box-shadow: 0 0 30px rgba(70, 160, 255, .55);
+    transform: translateY(-3px) scale(1.03);
+}
+
+.save-arrow {
+    margin-left: 15px;
+}
+
+/* 日記一覧 */
+
+.diary-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 30px;
+}
+
+.diary-heading h2 {
+    margin-bottom: 0;
+}
+
+.diary-count {
+    text-align: right;
+    color: #6ebcff;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.diary-count small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #758092;
+}
+
+/* 日記カード */
+
+.diary-card {
+    position: relative;
+    background: linear-gradient(120deg, #171d29, #10141d);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin-bottom: 17px;
+    transition: border-color .3s, box-shadow .3s, transform .3s;
+    transform-style: preserve-3d;
+    animation: cardAppear .7s cubic-bezier(.2,.8,.2,1) both;
+    overflow: hidden;
+}
+
+.diary-card::before {
+    content: "";
+    position: absolute;
+    width: 4px;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    background: linear-gradient(#5ebaff, #8c7cff);
+    opacity: .7;
+}
+
+.diary-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.055), transparent);
+    transform: skewX(-20deg);
+    transition: left .7s;
+    pointer-events: none;
+}
+
+.diary-card:hover::after {
+    left: 150%;
+}
+
+.diary-card:hover {
+    border-color: rgba(93, 178, 255, .5);
+    box-shadow: 0 15px 40px rgba(0,0,0,.3),
+                0 0 20px rgba(70,150,255,.08);
+}
+
+.card-number {
+    position: absolute;
+    right: 25px;
+    top: 18px;
+    color: rgba(130, 170, 220, .18);
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.diary-date {
+    color: #65b9fa;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.diary-card h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    font-size: 21px;
+    margin: 15px 0 0;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.diary-card h3:hover {
+    color: #75c5ff;
+}
+
+.card-arrow {
+    color: #6ebcff;
+    font-size: 22px;
+    transition: transform .3s;
+}
+
+.expanded .card-arrow {
+    transform: rotate(180deg);
+}
+
+/* 本文 */
+
+.diary-content {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: opacity .3s, padding .3s;
+}
+
+.diary-content[hidden] {
+    display: none;
+}
+
+.diary-content p {
+    color: #bdc6d4;
+    line-height: 2;
+    white-space: pre-wrap;
+    font-size: 14px;
+    margin: 22px 0 5px;
+    animation: bodyAppear .4s ease both;
+}
+
+@keyframes bodyAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 編集・削除 */
+
+.diary-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.diary-actions button {
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 8px 16px;
+}
+
+.delete-button:hover {
+    background: #9e3545;
+    border-color: #ff7182;
+}
+
+/* 空の表示 */
+
+.empty-message {
+    padding: 50px 20px;
+    text-align: center;
+    color: #758092;
+    border: 1px dashed #394353;
+    border-radius: 10px;
+}
+
+/* カード登場 */
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.96);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* 削除アニメーション */
+
+.card-delete {
+    opacity: 0;
+    transform: translateX(60px) scale(.9) !important;
+    filter: blur(5px);
+}
+
+/* 通知 */
+
+.toast {
+    position: fixed;
+    bottom: 35px;
+    left: 50%;
+    transform: translate(-50%, 30px) scale(.8);
+    background: #202b3b;
+    color: white;
+    border: 1px solid #65baff;
+    box-shadow: 0 0 35px rgba(70,160,255,.25);
+    padding: 16px 30px;
+    border-radius: 50px;
+    opacity: 0;
+    z-index: 1000;
+    transition: .4s cubic-bezier(.2,.8,.2,1);
+    white-space: nowrap;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+}
+
+/* パーティクル */
+
+.particle {
+    position: fixed;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2000;
+    box-shadow: 0 0 12px currentColor;
+    animation: particleFly .9s ease-out forwards;
+}
+
+@keyframes particleFly {
+    to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* フラッシュ */
+
+.screen-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    pointer-events: none;
+    background: rgba(100,180,255,.12);
+    animation: flash .45s ease-out forwards;
+}
+
+@keyframes flash {
+    to { opacity: 0; }
+}
+
+/* 入力エラー */
+
+.shake {
+    animation: shake .4s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+/* スクロール表示 */
+
+.fade-section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .9s, transform .9s;
+}
+
+.fade-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* フッター */
+
+footer {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 35px;
+    text-align: center;
+    color: #758092;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+footer span {
+    color: #5f7188;
+    font-size: 9px;
+}
+
+/* スマホ */
+
+@media (max-width: 600px) {
+
+    .header-inner {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    nav {
+        gap: 14px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    main {
+        margin: 55px auto;
+        padding: 0 17px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    .write-form {
+        padding: 20px;
+    }
+
+    .diary-card {
+        padding: 23px 20px;
+    }
+
+    .diary-card h3 {
+        font-size: 17px;
+        padding-right: 20px;
+    }
+
+    .form-bottom {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .save-button {
+        padding: 12px 15px;
+    }
+
+    .mouse-glow {
+        display: none;
+    }
+}
+
+
+
+/* =================================
+   青文字をすべて赤に変更
+================================= */
+
+header h1 span,
+h2 span,
+.section-label,
+.diary-date,
+.diary-count,
+.card-arrow,
+nav a:hover,
+.nav-write,
+#counter.count-active {
+    color: #ff303b !important;
+}
+
+/* カード番号 */
+.card-number {
+    color: rgba(255, 48, 59, .25) !important;
+}
+
+/* 入力欄のフォーカス */
+input:focus,
+textarea:focus {
+    border-color: #ff303b !important;
+    box-shadow: 0 0 15px rgba(255, 48, 59, .2) !important;
+}
+
+/* ボタン */
+.save-button {
+    background: linear-gradient(110deg, #a91524, #ff303b) !important;
+}
+
+/* カードのアクセント */
+.diary-card::before {
+    background: linear-gradient(#ff303b, #a91524) !important;
+}
+
+.diary-card h3:hover {
+    color: #ff6570 !important;
+}
+
+/* 進行バー */
+.top-progress {
+    background: linear-gradient(90deg, #a91524, #ff303b, #ff8990) !important;
+}
+
+/* 青い光も赤へ */
+.background-glow {
+    background: radial-gradient(
+        circle,
+        rgba(220, 20, 40, .17),
+        transparent 70%
+    ) !important;
+}
+
+.mouse-glow {
+    background: radial-gradient(
+        circle,
+        rgba(255, 35, 55, .11),
+        transparent 70%
+    ) !important;
+}
