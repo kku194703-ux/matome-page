@@ -129,3 +129,25 @@ button{font:inherit}
  .footer-brand{font-size:21px}.footer-phones{gap:18px 30px}.footer-phones a{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+/* ペアストレッチ＋よもぎ蒸し */
+.pair-yomogi-card .yomogi-menu-item {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.pair-yomogi-card .yomogi-menu-item .menu-title {
+  margin: 10px 0 12px;
+}
+
+.new-menu-label {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--rose);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: .12em;
+  margin-bottom: 5px;
+}
