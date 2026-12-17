@@ -748,3 +748,34 @@ body {
     height: 115px;
   }
 }
+
+
+
+
+/* ===== 料理写真ギャラリー ===== */
+
+.gallery-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.gallery-sub img {
+  width: 100%;
+  height: 280px;
+  min-height: 0;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .gallery-sub img {
+    height: 240px;
+  }
+}
