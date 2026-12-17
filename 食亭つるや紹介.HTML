@@ -2,322 +2,409 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#11100e">
-<title>食亭つるや｜提携店舗のご紹介</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="創業84余年、いわき市内郷の老舗和食店・食亭つるやをご紹介。">
+  <meta name="theme-color" content="#11100e">
 
-<link rel="stylesheet" href="食亭紹介.css">
+  <title>食亭つるや｜IWAKI LOCAL GUIDE</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;900&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="食亭紹介.css">
 </head>
 
-<body>
+<body id="top">
 
-<div class="intro">
-  <div class="intro-line"></div>
+<!-- OPENING -->
+<div class="opening">
   <p>日本の美意識と、食の心。</p>
 </div>
 
-<header class="header">
-  <a href="#" class="logo">IWAKI <span>LOCAL GUIDE</span></a>
-  <span class="header-jp">いわきの、いいもの。</span>
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="https://kku194703-ux.github.io/matome-page/" class="logo">
+      IWAKI
+      <span>LOCAL GUIDE</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="メニューを開く"
+      aria-expanded="false"
+      aria-controls="headerNav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="header-nav" id="headerNav">
+      <a href="#top">TOP</a>
+      <a href="#shop">店舗紹介</a>
+      <a href="#gallery">料理写真</a>
+      <a href="#recommend">おすすめ</a>
+      <a href="#information">店舗情報</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-pattern"></div>
+  <div class="hero-particles" aria-hidden="true"></div>
 
-  <div class="hero-content">
-    <p class="eyebrow">OUR PARTNERS</p>
-    <div class="gold-line"></div>
+  <div class="hero-inner reveal">
+    <p class="hero-en">OUR PARTNERS</p>
 
-    <h1>伝統を味わい、<br>心を満たす。</h1>
+    <h1>
+      伝統を味わい、<br>
+      心を満たす。
+    </h1>
 
-    <p class="hero-sub">この街に息づく、変わらない美味しさ。</p>
+    <p class="hero-description">
+      この街に息づく、変わらない美味しさ。
+    </p>
 
-    <span class="vertical-text">食亭つるや</span>
+    <div class="hero-shop-name">
+      食亭つるや
+    </div>
   </div>
 
-  <div class="hero-bottom">
-    JAPANESE FOOD CULTURE
-    <span>EST. 1940</span>
-  </div>
+  <div class="hero-scroll">SCROLL DOWN</div>
 </section>
 
+<!-- 01 THE STORY -->
+<section class="story section" id="shop">
 
-<!-- STORY -->
-<section class="shop-intro section">
+  <div class="section-inner">
 
-  <div class="section-heading reveal">
-    <span>01</span>
-    <p>THE STORY</p>
-  </div>
-
-  <div class="intro-layout">
-
-    <div class="intro-title reveal">
-      <span class="vertical-label">老舗の心</span>
-
-      <h2>
-        受け継がれる<br>
-        味と、<br>
-        おもてなし。
-      </h2>
-
-      <div class="title-decoration"></div>
+    <div class="section-heading reveal">
+      <span>01</span>
+      <p>THE STORY</p>
     </div>
 
-    <div class="intro-text reveal">
+    <div class="story-content reveal">
+      <p class="story-lead">
+        歴史を重ねた味わい。<br>
+        受け継がれる、和食の心。
+      </p>
 
-      <p class="shop-name">食亭つるや</p>
-
-      <p>
+      <p class="intro-text">
         内郷に店を構える「食亭つるや」は、創業84余年の歴史を誇る老舗の和食店です。長年培ってきた伝統を大切にしながら、時代に合わせた食材や調理法を取り入れ、こだわりの料理を提供しています。
       </p>
 
-      <p>
+      <p class="intro-text">
         中でも、厳選した豚肩ロースを使用したボリューム満点の焼肉定食や、脂の乗った鯖を丁寧に干し上げた鯖の一夜干しは、オーナーおすすめの逸品です。
       </p>
 
-      <p>
+      <p class="intro-text">
         また、折詰弁当や薬膳プレートの注文にも対応しており、いずれも1週間前までの予約で利用できます。長い歴史に裏打ちされた味わいと、幅広い料理を楽しめるお店です。
       </p>
-
     </div>
+
   </div>
 </section>
 
+<!-- SHOP PHOTO：店舗写真専用の別枠 -->
+<section class="shop-photo-section">
 
-<!-- GALLERY：料理写真のみ -->
-<section class="gallery section">
+  <div class="section-heading reveal">
+    <span>SHOP</span>
+    <p>食亭つるやの風景</p>
+  </div>
+
+  <div class="shop-photo-grid">
+
+    <figure class="shop-photo reveal">
+      <img src="店舗外観.jpg" alt="食亭つるやの店舗外観">
+      <figcaption>EXTERIOR</figcaption>
+    </figure>
+
+    <figure class="shop-photo reveal">
+      <img src="店舗店内.jpg" alt="食亭つるやの店内">
+      <figcaption>INTERIOR</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- 02 GALLERY：料理写真のみ -->
+<section class="gallery section" id="gallery">
 
   <div class="section-heading reveal">
     <span>02</span>
     <p>GALLERY</p>
   </div>
 
+  <p class="gallery-caption reveal">
+    食亭つるや、自慢の味わい。
+  </p>
+
   <div class="gallery-grid">
 
-    <figure class="gallery-sub reveal">
+    <figure class="gallery-photo">
       <img src="つるやONE.png" alt="食亭つるやの料理">
+      <figcaption>TSURUYA CUISINE</figcaption>
     </figure>
 
-    <figure class="gallery-sub reveal">
+    <figure class="gallery-photo">
       <img src="つるやFOUR.jpg" alt="食亭つるやの料理">
+      <figcaption>TSURUYA CUISINE</figcaption>
     </figure>
 
   </div>
-
 </section>
 
+<!-- 03 RECOMMEND -->
+<section class="recommend section" id="recommend">
 
-<!-- RECOMMEND -->
-<section class="recommend section">
+  <div class="section-inner">
 
-  <div class="section-heading reveal">
-    <span>03</span>
-    <p>RECOMMEND</p>
+    <div class="section-heading reveal">
+      <span>03</span>
+      <p>RECOMMEND</p>
+    </div>
+
+    <div class="recommend-grid">
+
+      <article class="recommend-card reveal">
+        <div class="recommend-number">01</div>
+        <h3>焼肉定食</h3>
+        <p>
+          厳選した豚肩ロースを使用した、食べ応えのある一品。肉の旨みを存分に味わえる、オーナーおすすめの定食です。
+        </p>
+      </article>
+
+      <article class="recommend-card reveal">
+        <div class="recommend-number">02</div>
+        <h3>鯖の一夜干し</h3>
+        <p>
+          脂の乗った鯖を丁寧に干し上げた逸品。素材の旨みを引き出した、老舗ならではの味わいです。
+        </p>
+      </article>
+
+    </div>
   </div>
+</section>
 
-  <h2 class="center-heading reveal">店主おすすめの逸品</h2>
+<!-- 04 COLLABORATION -->
+<section class="collaboration section" id="collaboration">
 
-  <div class="recommend-grid">
+  <div class="collaboration-inner reveal">
 
-    <article class="recommend-card reveal">
-      <div class="recommend-number">壱</div>
-      <h3>焼肉定食</h3>
-      <p>厳選した豚肩ロースを使用した、ボリューム満点の一品。</p>
-    </article>
+    <div class="section-heading">
+      <span>04</span>
+      <p>COLLABORATION</p>
+    </div>
 
-    <article class="recommend-card reveal">
-      <div class="recommend-number">弐</div>
-      <h3>鯖の一夜干し</h3>
-      <p>脂の乗った鯖を丁寧に干し上げた、こだわりの逸品。</p>
-    </article>
+    <h2>地域とつながる、<br>特別なひととき。</h2>
+
+    <p>
+      いわきの街に根付くお店と、そこに息づく魅力。食亭つるやで、心に残るひとときをお楽しみください。
+    </p>
+
+    <div class="movie-frame">
+      <iframe
+        src="https://www.youtube.com/embed/動画ID"
+        title="食亭つるや紹介動画"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
 
   </div>
 </section>
 
+<!-- 05 INFORMATION -->
+<section class="information section" id="information">
 
-<!-- COLLABORATION -->
-<section class="collaboration section">
+  <div class="section-inner">
 
-  <div class="section-heading reveal">
-    <span>04</span>
-    <p>COLLABORATION</p>
-  </div>
-
-  <div class="collab-inner reveal">
-
-    <p class="collab-en">SPECIAL PARTNERSHIP</p>
-
-    <h2>
-      地域とつながる、<br>
-      特別なひととき。
-    </h2>
-
-    <div class="gold-line"></div>
-
-    <p>食亭つるやとのコラボレーション。</p>
-
-  </div>
-
-  <div class="video-wrap reveal">
-
-    <iframe
-      src="https://www.youtube.com/embed/動画ID"
-      title="食亭つるや紹介動画"
-      allowfullscreen>
-    </iframe>
-
-  </div>
-
-</section>
-
-
-<!-- INFORMATION -->
-<section class="access section">
-
-  <div class="section-heading reveal">
-    <span>05</span>
-    <p>INFORMATION</p>
-  </div>
-
-  <div class="access-box reveal">
-
-    <p class="access-title">食亭つるや</p>
-
-    <div class="access-row">
-      <span>所在地</span>
-      <p>福島県いわき市内郷綴町町之内11</p>
+    <div class="section-heading reveal">
+      <span>05</span>
+      <p>INFORMATION</p>
     </div>
 
-    <div class="access-row">
-      <span>昼の部</span>
-      <p>11:00～15:00</p>
+    <div class="information-content reveal">
+
+      <h2>食亭つるや</h2>
+
+      <div class="access-list">
+
+        <div class="access-row">
+          <span>ADDRESS</span>
+          <p>福島県いわき市内郷綴町町之内11</p>
+        </div>
+
+        <div class="access-row">
+          <span>LUNCH</span>
+          <p>11:00～15:00</p>
+        </div>
+
+        <div class="access-row">
+          <span>DINNER</span>
+          <p>17:00～21:00</p>
+        </div>
+
+        <div class="access-row">
+          <span>CLOSED</span>
+          <p>日曜日</p>
+        </div>
+
+        <div class="access-row">
+          <span>TEL</span>
+          <p>
+            <a href="tel:0246275982">0246-27-5982</a>
+          </p>
+        </div>
+
+      </div>
+
+      <a
+        class="map-link"
+        href="https://maps.app.goo.gl/JaLnUBMS9tZNxz766"
+        target="_blank"
+        rel="noopener">
+        GOOGLE MAPS <span>→</span>
+      </a>
+
     </div>
-
-    <div class="access-row">
-      <span>夜の部</span>
-      <p>17:00～21:00</p>
-    </div>
-
-    <div class="access-row">
-      <span>定休日</span>
-      <p>日曜日</p>
-    </div>
-
-    <div class="access-row">
-      <span>電話番号</span>
-      <p>
-        <a href="tel:0246275982">0246-27-5982</a>
-      </p>
-    </div>
-
-    <a
-      class="map-link"
-      href="https://maps.app.goo.gl/JaLnUBMS9tZNxz766"
-      target="_blank"
-      rel="noopener">
-      ACCESS MAP　→
-    </a>
-
   </div>
-
 </section>
 
 </main>
 
-
 <!-- FOOTER -->
-<footer class="footer">
-
-  <div class="footer-mark">和</div>
-
+<footer class="site-footer">
   <p class="footer-en">PARTNER PROJECT</p>
-
   <p class="footer-copy">
     素敵なお店との出会いを、もっと身近に。
   </p>
-
-  <span>IWAKI LOCAL GUIDE</span>
-
+  <a href="#top" class="footer-logo">IWAKI LOCAL GUIDE</a>
+  <p class="copyright">© IWAKI LOCAL GUIDE</p>
 </footer>
-
 
 <!-- JAVASCRIPT -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
-  // オープニング演出
-  document.body.classList.add("loaded");
+  // モバイルメニュー
+  const menuToggle = document.getElementById("menuToggle");
+  const headerNav = document.getElementById("headerNav");
 
-  // スクロール表示アニメーション
-  const observer = new IntersectionObserver((entries) => {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.classList.toggle("active");
 
-    entries.forEach(entry => {
+    headerNav.classList.toggle("active", isOpen);
+    menuToggle.setAttribute("aria-expanded", isOpen);
+  });
 
-      if (entry.isIntersecting) {
-
-        entry.target.classList.add("visible");
-
-        observer.unobserve(entry.target);
-
-      }
-
+  headerNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      menuToggle.classList.remove("active");
+      headerNav.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
     });
+  });
 
+  // スクロール時の登場演出
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
   }, {
     threshold: 0.15
   });
 
-  document.querySelectorAll(".reveal").forEach(el => {
-    observer.observe(el);
+  document.querySelectorAll(".reveal").forEach(element => {
+    revealObserver.observe(element);
   });
 
+  // GALLERY写真の時間差アニメーション
+  const galleryPhotos = document.querySelectorAll(".gallery-photo");
 
-  // 金箔の粒子演出
-  const hero = document.querySelector(".hero");
+  const galleryObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
 
-  for (let i = 0; i < 35; i++) {
+        const index = Array.from(galleryPhotos).indexOf(entry.target);
 
-    const particle = document.createElement("span");
+        setTimeout(() => {
+          entry.target.classList.add("show");
+        }, index * 500);
 
-    particle.className = "gold-particle";
+        galleryObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
 
-    particle.style.left = Math.random() * 100 + "%";
+  galleryPhotos.forEach(photo => {
+    galleryObserver.observe(photo);
+  });
 
-    particle.style.animationDelay = Math.random() * 8 + "s";
+  // 店舗写真も順番に表示
+  const shopPhotos = document.querySelectorAll(".shop-photo");
 
-    particle.style.animationDuration =
-      5 + Math.random() * 8 + "s";
+  const shopPhotoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const index = Array.from(shopPhotos).indexOf(entry.target);
 
-    particle.style.opacity =
-      0.2 + Math.random() * 0.6;
+        setTimeout(() => {
+          entry.target.classList.add("visible");
+        }, index * 350);
 
-    hero.appendChild(particle);
+        shopPhotoObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
 
+  shopPhotos.forEach(photo => {
+    shopPhotoObserver.observe(photo);
+  });
+
+  // HEROの金箔粒子
+  const particleArea = document.querySelector(".hero-particles");
+
+  if (particleArea) {
+    for (let i = 0; i < 35; i++) {
+      const particle = document.createElement("span");
+
+      particle.className = "gold-particle";
+      particle.style.left = Math.random() * 100 + "%";
+      particle.style.top = Math.random() * 100 + "%";
+      particle.style.animationDelay = Math.random() * 5 + "s";
+      particle.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+      particleArea.appendChild(particle);
+    }
   }
 
+  // マウスの動きに合わせた微細な演出
+  const hero = document.querySelector(".hero");
 
-  // マウスの光の位置
-  document.addEventListener("mousemove", e => {
+  if (hero) {
+    hero.addEventListener("mousemove", event => {
+      const rect = hero.getBoundingClientRect();
 
-    document.documentElement.style.setProperty(
-      "--mouse-x",
-      e.clientX + "px"
-    );
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
 
-    document.documentElement.style.setProperty(
-      "--mouse-y",
-      e.clientY + "px"
-    );
-
-  });
+      hero.style.setProperty("--mouse-x", x);
+      hero.style.setProperty("--mouse-y", y);
+    });
+  }
 
 });
 </script>
