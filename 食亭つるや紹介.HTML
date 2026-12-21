@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -26,12 +25,16 @@
 <!-- HEADER -->
 <header class="site-header">
   <div class="header-inner">
+
     <a href="https://kku194703-ux.github.io/matome-page/" class="logo">
       IWAKI
       <span>LOCAL GUIDE</span>
     </a>
 
-    <button class="menu-toggle" id="menuToggle"
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
       aria-label="メニューを開く"
       aria-expanded="false"
       aria-controls="headerNav">
@@ -47,6 +50,7 @@
       <a href="#recommend">おすすめ</a>
       <a href="#information">店舗情報</a>
     </nav>
+
   </div>
 </header>
 
@@ -54,9 +58,11 @@
 
 <!-- HERO -->
 <section class="hero">
+
   <div class="hero-particles" aria-hidden="true"></div>
 
   <div class="hero-inner reveal">
+
     <p class="hero-en">OUR PARTNERS</p>
 
     <h1>
@@ -71,9 +77,11 @@
     <div class="hero-shop-name">
       食亭つるや
     </div>
+
   </div>
 
   <div class="hero-scroll">SCROLL DOWN</div>
+
 </section>
 
 <!-- 01 THE STORY -->
@@ -87,6 +95,7 @@
     </div>
 
     <div class="story-content reveal">
+
       <p class="story-lead">
         歴史を重ねた味わい。<br>
         受け継がれる、和食の心。
@@ -103,12 +112,14 @@
       <p class="intro-text">
         また、折詰弁当や薬膳プレートの注文にも対応しており、いずれも1週間前までの予約で利用できます。長い歴史に裏打ちされた味わいと、幅広い料理を楽しめるお店です。
       </p>
+
     </div>
 
   </div>
+
 </section>
 
-<!-- SHOP PHOTO：店舗写真専用の別枠 -->
+<!-- SHOP PHOTO：外観のみ -->
 <section class="shop-photo-section">
 
   <div class="section-heading reveal">
@@ -119,19 +130,18 @@
   <div class="shop-photo-grid">
 
     <figure class="shop-photo reveal">
-      <img src="店舗外観.jpg" alt="食亭つるやの店舗外観">
+      <img
+        src="つるや-1-300x200.jpg"
+        alt="食亭つるやの店舗外観"
+        loading="lazy">
       <figcaption>EXTERIOR</figcaption>
     </figure>
 
-    <figure class="shop-photo reveal">
-      <img src="店舗店内.jpg" alt="食亭つるやの店内">
-      <figcaption>INTERIOR</figcaption>
-    </figure>
-
   </div>
+
 </section>
 
-<!-- 02 GALLERY：料理写真のみ -->
+<!-- 02 GALLERY -->
 <section class="gallery section" id="gallery">
 
   <div class="section-heading reveal">
@@ -146,16 +156,23 @@
   <div class="gallery-grid">
 
     <figure class="gallery-photo">
-      <img src="つるやONE.png" alt="食亭つるやの料理">
+      <img
+        src="つるやONE.png"
+        alt="食亭つるやの料理写真"
+        loading="lazy">
       <figcaption>TSURUYA CUISINE</figcaption>
     </figure>
 
     <figure class="gallery-photo">
-      <img src="つるやFOUR.jpg" alt="食亭つるやの料理">
+      <img
+        src="つるやFOUR.jpg"
+        alt="食亭つるやの料理写真"
+        loading="lazy">
       <figcaption>TSURUYA CUISINE</figcaption>
     </figure>
 
   </div>
+
 </section>
 
 <!-- 03 RECOMMEND -->
@@ -172,7 +189,9 @@
 
       <article class="recommend-card reveal">
         <div class="recommend-number">01</div>
+
         <h3>焼肉定食</h3>
+
         <p>
           厳選した豚肩ロースを使用した、食べ応えのある一品。肉の旨みを存分に味わえる、オーナーおすすめの定食です。
         </p>
@@ -180,14 +199,18 @@
 
       <article class="recommend-card reveal">
         <div class="recommend-number">02</div>
+
         <h3>鯖の一夜干し</h3>
+
         <p>
           脂の乗った鯖を丁寧に干し上げた逸品。素材の旨みを引き出した、老舗ならではの味わいです。
         </p>
       </article>
 
     </div>
+
   </div>
+
 </section>
 
 <!-- 04 COLLABORATION -->
@@ -200,7 +223,10 @@
       <p>COLLABORATION</p>
     </div>
 
-    <h2>地域とつながる、<br>特別なひととき。</h2>
+    <h2>
+      地域とつながる、<br>
+      特別なひととき。
+    </h2>
 
     <p>
       いわきの街に根付くお店と、そこに息づく魅力。食亭つるやで、心に残るひとときをお楽しみください。
@@ -217,6 +243,7 @@
     </div>
 
   </div>
+
 </section>
 
 <!-- 05 INFORMATION -->
@@ -273,112 +300,142 @@
       </a>
 
     </div>
+
   </div>
+
 </section>
 
 </main>
 
 <!-- FOOTER -->
 <footer class="site-footer">
+
   <p class="footer-en">PARTNER PROJECT</p>
+
   <p class="footer-copy">
     素敵なお店との出会いを、もっと身近に。
   </p>
-  <a href="#top" class="footer-logo">IWAKI LOCAL GUIDE</a>
-  <p class="copyright">© IWAKI LOCAL GUIDE</p>
+
+  <a href="#top" class="footer-logo">
+    IWAKI LOCAL GUIDE
+  </a>
+
+  <p class="copyright">
+    © IWAKI LOCAL GUIDE
+  </p>
+
 </footer>
 
 <!-- JAVASCRIPT -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
-  // モバイルメニュー
+  /* MOBILE MENU */
   const menuToggle = document.getElementById("menuToggle");
   const headerNav = document.getElementById("headerNav");
 
-  menuToggle.addEventListener("click", () => {
-    const isOpen = menuToggle.classList.toggle("active");
+  function closeMenu() {
+    menuToggle.classList.remove("active");
+    headerNav.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "メニューを開く");
+  }
 
+  menuToggle.addEventListener("click", () => {
+    const isOpen = !headerNav.classList.contains("active");
+
+    menuToggle.classList.toggle("active", isOpen);
     headerNav.classList.toggle("active", isOpen);
-    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "メニューを閉じる" : "メニューを開く"
+    );
   });
 
   headerNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      menuToggle.classList.remove("active");
-      headerNav.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) {
+      closeMenu();
+    }
+  });
+
+
+  /* SCROLL REVEAL */
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
     });
-  });
 
-  // スクロール時の登場演出
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
     });
-  }, {
-    threshold: 0.15
-  });
 
-  document.querySelectorAll(".reveal").forEach(element => {
-    revealObserver.observe(element);
-  });
+  } else {
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
+  }
 
-  // GALLERY写真の時間差アニメーション
+
+  /* GALLERY PHOTO ANIMATION */
   const galleryPhotos = document.querySelectorAll(".gallery-photo");
 
-  const galleryObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
+  if ("IntersectionObserver" in window) {
 
-        const index = Array.from(galleryPhotos).indexOf(entry.target);
+    const galleryObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const index = Array.from(galleryPhotos).indexOf(entry.target);
 
-        setTimeout(() => {
+          entry.target.style.transitionDelay = (index * 0.25) + "s";
           entry.target.classList.add("show");
-        }, index * 500);
 
-        galleryObserver.unobserve(entry.target);
-      }
+          galleryObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15
     });
-  }, {
-    threshold: 0.2
-  });
 
-  galleryPhotos.forEach(photo => {
-    galleryObserver.observe(photo);
-  });
-
-  // 店舗写真も順番に表示
-  const shopPhotos = document.querySelectorAll(".shop-photo");
-
-  const shopPhotoObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const index = Array.from(shopPhotos).indexOf(entry.target);
-
-        setTimeout(() => {
-          entry.target.classList.add("visible");
-        }, index * 350);
-
-        shopPhotoObserver.unobserve(entry.target);
-      }
+    galleryPhotos.forEach(photo => {
+      galleryObserver.observe(photo);
     });
-  }, {
-    threshold: 0.2
-  });
 
-  shopPhotos.forEach(photo => {
-    shopPhotoObserver.observe(photo);
-  });
+  } else {
+    galleryPhotos.forEach(photo => {
+      photo.classList.add("show");
+    });
+  }
 
-  // HEROの金箔粒子
+
+  /* GOLD PARTICLES */
   const particleArea = document.querySelector(".hero-particles");
 
-  if (particleArea) {
+  if (particleArea && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
     for (let i = 0; i < 35; i++) {
+
       const particle = document.createElement("span");
 
       particle.className = "gold-particle";
@@ -389,13 +446,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       particleArea.appendChild(particle);
     }
+
   }
 
-  // マウスの動きに合わせた微細な演出
+
+  /* HERO MOUSE EFFECT */
   const hero = document.querySelector(".hero");
 
-  if (hero) {
+  if (hero && window.matchMedia("(pointer: fine)").matches) {
+
     hero.addEventListener("mousemove", event => {
+
       const rect = hero.getBoundingClientRect();
 
       const x = (event.clientX - rect.left) / rect.width;
@@ -403,7 +464,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       hero.style.setProperty("--mouse-x", x);
       hero.style.setProperty("--mouse-y", y);
+
     });
+
   }
 
 });
