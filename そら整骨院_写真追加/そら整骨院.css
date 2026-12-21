@@ -1,0 +1,405 @@
+@charset "UTF-8";
+
+/* =========================================
+   SORA SEIKOTSUIN
+   1970s American New Cinema / Deep Blue
+========================================= */
+:root {
+  --navy: #082844;
+  --deep: #041a2d;
+  --blue: #124d75;
+  --mid: #23678c;
+  --pale: #dce8eb;
+  --paper: #f1f3ef;
+  --white: #f8faf8;
+  --red: #b84c4b;
+  --ink: #102d42;
+  --muted: #a9bdc8;
+  --line: rgba(10,43,67,.18);
+  --max: 1220px;
+  --scroll-progress: 0%;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font-family: "Noto Sans JP", sans-serif; line-height: 1.9; letter-spacing: .045em;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+.film-grain {
+  position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+.site-header {
+  position: sticky; top: 0; z-index: 50; color: white;
+  background: rgba(4,26,45,.96); border-bottom: 1px solid #ffffff22;
+  transition: background .35s, box-shadow .35s;
+}
+.site-header::after {
+  content: ""; position: absolute; bottom: -1px; left: 0; height: 2px;
+  width: var(--scroll-progress); background: var(--red);
+}
+.site-header.is-scrolled { background: rgba(3,20,35,.985); box-shadow: 0 8px 25px #03132155; }
+.header-inner {
+  max-width: var(--max); height: 86px; margin: auto; padding: 0 34px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-en { color: #9dbdce; font: 800 11px "Barlow Condensed",sans-serif; letter-spacing: .24em; }
+.brand-ja { color: white; font: 800 24px "Shippori Mincho",serif; letter-spacing: .12em; }
+.header-nav { display: flex; align-items: center; gap: 38px; }
+.header-nav a {
+  position: relative; padding: 8px 0; color: #eaf0f1;
+  font: 700 13px "Barlow Condensed",sans-serif; letter-spacing: .2em;
+}
+.header-nav a::after { content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--red); transition:width .3s; }
+.header-nav a:hover::after { width:100%; }
+.menu-toggle { display: none; }
+
+/* HERO — cinematic opening frame */
+.hero {
+  min-height: 760px; position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center; color: white; background: #061e35;
+}
+.hero-scene {
+  position: absolute; inset: 0; z-index: -2; overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(3,20,36,.94) 0%, rgba(5,35,58,.78) 48%, rgba(7,46,72,.35) 100%),
+    radial-gradient(ellipse at 72% 40%, #52819a 0%, #1a4e70 24%, #0a2b49 58%, #061c32 100%);
+}
+.hero-scene::before {
+  content:""; position:absolute; inset:0; opacity:.28;
+  background:
+    linear-gradient(0deg, #031728 0%, transparent 45%),
+    repeating-linear-gradient(115deg, transparent 0 38px, #ffffff0b 39px 40px);
+}
+.sun-disc {
+  position:absolute; width:min(42vw,520px); aspect-ratio:1; right:12%; top:12%;
+  border-radius:50%; background:radial-gradient(circle at 40% 38%, #b7cbd0 0%, #6f9aaa 35%, #315e7a 68%, #173e5d 100%);
+  opacity:.56; filter:blur(1px); transform:translate(var(--hero-x,0),var(--hero-y,0));
+  box-shadow:0 0 100px #91b5c355;
+}
+.horizon {
+  position:absolute; left:35%; right:-8%; bottom:0; height:45%;
+  background:linear-gradient(160deg,transparent 0 18%,#092a43 18.2% 20%,transparent 20.2%),
+             linear-gradient(180deg,transparent,#031a2d 85%);
+  clip-path:polygon(0 45%, 22% 25%, 44% 40%, 66% 12%, 100% 32%, 100% 100%, 0 100%);
+}
+.hero-shape { position:absolute; bottom:-10%; background:#031a2c; opacity:.7; filter:blur(1px); }
+.shape-one { right:4%; width:34%; height:40%; clip-path:polygon(0 100%,20% 40%,33% 58%,52% 0,75% 48%,100% 24%,100% 100%); }
+.shape-two { right:34%; width:25%; height:24%; opacity:.45; clip-path:polygon(0 100%,30% 25%,50% 52%,72% 0,100% 100%); }
+.hero-inner { width:min(var(--max),100%); margin:auto; padding:125px 7% 150px; position:relative; z-index:2; }
+.hero-kicker { display:flex; align-items:center; gap:15px; margin:0; color:#d4e2e7; font:700 12px "Barlow Condensed",sans-serif; letter-spacing:.22em; }
+.hero-kicker span { color:#b9d0d8; }
+.hero-kicker i { width:28px; height:1px; background:var(--red); }
+.hero-pre { margin:48px 0 7px; font-size:15px; font-weight:700; letter-spacing:.2em; color:#dce8eb; }
+.hero h1 { margin:0; font:900 clamp(76px,10.5vw,145px)/.79 "Barlow Condensed",sans-serif; letter-spacing:-.035em; text-shadow:5px 7px 0 #031a2d; }
+.hero h1 em { color:#9ebdca; font-style:normal; }
+.hero-copy { margin:38px 0 0; font-size:17px; font-weight:700; line-height:2.15; letter-spacing:.13em; }
+.hero-button {
+  display:inline-flex; align-items:center; gap:35px; margin-top:35px; padding:14px 21px;
+  color:white; border:1px solid #ffffff9c; background:#092c49a8;
+  box-shadow:5px 5px 0 var(--red); font:800 12px "Barlow Condensed",sans-serif; letter-spacing:.17em;
+  transition:transform .25s,background .25s,box-shadow .25s;
+}
+.hero-button:hover { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--red); background:var(--blue); }
+.hero-button b { font-size:20px; }
+.hero-side-note { position:absolute; right:3%; top:42%; writing-mode:vertical-rl; color:#d2e0e5a8; font:600 10px "Barlow Condensed",sans-serif; letter-spacing:.25em; }
+.hero-stamp {
+  position:absolute; right:12%; bottom:17%; width:150px; height:150px; border:1px solid #dce8eb;
+  border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:white; text-align:center; transform:rotate(9deg); box-shadow:0 0 0 8px #ffffff12;
+}
+.hero-stamp span { font-size:11px; font-weight:800; }
+.hero-stamp b { margin:2px 0; font:900 34px/.8 "Barlow Condensed",sans-serif; letter-spacing:.04em; }
+.hero-stamp small { color:#c0d4db; font:700 9px "Barlow Condensed",sans-serif; letter-spacing:.2em; }
+.hero-bottom { position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:space-between; padding:13px 5%; background:#031728a8; color:#c5d6dc; font:700 10px "Barlow Condensed",sans-serif; letter-spacing:.2em; }
+.scroll-cue { position:absolute; right:5%; bottom:76px; display:flex; align-items:center; gap:12px; color:#dce8eb; font:700 9px "Barlow Condensed",sans-serif; letter-spacing:.2em; }
+.scroll-cue i { display:block; width:42px; height:1px; background:#dce8eb; animation:cueLine 1.8s ease-in-out infinite; transform-origin:left; }
+
+/* moving film credits */
+.ticker { overflow:hidden; color:#eaf0f1; background:#a94748; border-bottom:4px solid #082844; }
+.ticker-track { display:flex; align-items:center; gap:32px; width:max-content; padding:10px 0; animation:ticker 34s linear infinite; font:800 19px "Barlow Condensed",sans-serif; letter-spacing:.17em; }
+.ticker-track b { color:#d4e1e4; font-size:15px; }
+
+/* shared sections */
+.section { max-width:var(--max); margin:auto; padding:118px 36px; }
+.section-heading { text-align:center; margin:0 auto 65px; }
+.eyebrow { margin:0 0 12px; color:var(--red); font:800 12px "Barlow Condensed",sans-serif; letter-spacing:.24em; }
+.section-heading h2 { margin:0; color:var(--navy); font:800 clamp(30px,4vw,47px)/1.65 "Shippori Mincho",serif; letter-spacing:.09em; }
+.heading-en { margin:10px 0 0; color:#6d8998; font:700 11px "Barlow Condensed",sans-serif; letter-spacing:.25em; }
+.section-heading.light h2 { color:white; }
+.section-heading.light .eyebrow { color:#d18a87; }
+.section-heading.light .heading-en { color:#9db8c5; }
+.section-intro { margin:23px 0 0; color:#c9d9df; font-size:14px; line-height:2.2; }
+.sp-only { display:none; }
+
+/* about */
+.about { padding-top:120px; padding-bottom:130px; }
+.about-layout { display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:75px; }
+.about-visual { position:relative; padding:0 15px 15px 0; }
+.about-art {
+  position:relative; min-height:470px; overflow:hidden; display:flex; flex-direction:column; justify-content:center;
+  padding:45px; color:white; background:
+    linear-gradient(145deg,#376b86aa,#082844 72%),
+    radial-gradient(circle at 75% 25%,#8baeb8,#164767 55%,#061d33);
+  box-shadow:12px 14px 0 #b8cbd0; transition:transform .5s;
+}
+.about-art::before { content:""; position:absolute; inset:0; opacity:.4; background:linear-gradient(120deg,transparent 30%,#dbe8e51c 31%,transparent 58%), repeating-linear-gradient(0deg,transparent 0 5px,#fff08 6px); }
+.about-art::after { content:""; position:absolute; width:280px; height:280px; right:-60px; top:35px; border:1px solid #ffffff55; border-radius:50%; box-shadow:0 0 0 20px #ffffff0c,0 0 0 50px #ffffff09; }
+.art-word { position:relative; z-index:1; font:900 clamp(76px,10vw,135px)/.8 "Barlow Condensed",sans-serif; letter-spacing:-.04em; color:#e2eaeb; text-shadow:5px 6px #09263d; transform:translate(var(--px,0),var(--py,0)); transition:transform .3s; }
+.art-caption { position:relative; z-index:1; margin-top:24px; font:700 11px "Barlow Condensed",sans-serif; letter-spacing:.23em; color:#c5d9df; }
+.art-line { position:absolute; bottom:48px; left:45px; width:75%; height:1px; background:#ffffff66; }
+.image-index { display:block; padding-top:12px; color:#6c8794; font:700 10px "Barlow Condensed",sans-serif; letter-spacing:.2em; }
+.about-copy { position:relative; padding:20px 0; }
+.side-number { position:absolute; right:0; top:-70px; z-index:0; color:#d5e1e3; font:900 120px/.9 "Barlow Condensed",sans-serif; }
+.lead { position:relative; margin:0 0 27px; color:var(--navy); font:800 27px/1.8 "Shippori Mincho",serif; }
+.about-copy > p:not(.lead) { position:relative; color:#526b78; font-size:14px; line-height:2.55; }
+.about-sign { display:flex; align-items:center; gap:16px; margin-top:32px; padding-top:18px; border-top:1px solid var(--line); color:var(--red); font:800 13px "Barlow Condensed",sans-serif; letter-spacing:.16em; }
+.about-sign span { color:#718995; font-size:11px; }
+
+/* care */
+.care-section { position:relative; overflow:hidden; color:white; background:linear-gradient(135deg,#082844,#0b3c5e 58%,#08233d); }
+.care-section::before { content:""; position:absolute; inset:0; opacity:.12; background:repeating-linear-gradient(135deg,transparent 0 17px,#fff 18px 19px); }
+.care-inner { position:relative; z-index:1; }
+.care-bg-type { position:absolute; top:60px; right:-30px; color:#ffffff08; font:900 210px/.8 "Barlow Condensed",sans-serif; transform:rotate(-8deg); }
+.care-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; }
+.care-card { position:relative; min-height:300px; padding:27px 22px; overflow:hidden; color:#17374d; background:#e9eeeb; border-top:5px solid #9db7c1; transition:transform .35s,background .35s,box-shadow .35s; }
+.care-card:nth-child(2n) { border-top-color:var(--red); }
+.care-card:hover { transform:translateY(-8px); background:white; box-shadow:8px 12px 0 #031b2c66; }
+.card-no { position:absolute; top:14px; right:17px; color:#9aadb4; font:800 11px "Barlow Condensed",sans-serif; letter-spacing:.15em; }
+.care-symbol { width:57px; height:57px; display:grid; place-items:center; margin-bottom:25px; border:1px solid #9db4bd; border-radius:50%; color:#174968; font:800 18px "Barlow Condensed",sans-serif; }
+.card-en { margin:0 0 5px; color:var(--red); font:800 10px "Barlow Condensed",sans-serif; letter-spacing:.18em; }
+.care-card h3 { margin:0 0 13px; color:#0b304a; font:800 21px "Shippori Mincho",serif; }
+.care-card > p:last-child { margin:0; color:#566e79; font-size:12px; line-height:2.15; }
+.care-support-note { margin:28px 0 0; padding:18px 22px; color:#d7e4e8; border-left:3px solid var(--red); background:#ffffff0b; font-size:13px; line-height:2; }
+.care-support-note strong { margin-right:8px; color:#ffffff; font-weight:800; }
+
+/* sports */
+.sports-section { display:grid; grid-template-columns:1fr 1fr; background:#dce7e8; }
+.sports-visual { min-height:560px; padding:45px; display:flex; align-items:center; background:#0a2e4b; }
+.sports-art {
+  position:relative; width:100%; min-height:440px; display:flex; flex-direction:column; justify-content:center; padding:40px;
+  overflow:hidden; color:white; background:
+    linear-gradient(130deg,#174e70d9,#071f37ed),
+    radial-gradient(circle at 70% 30%,#9ab4bb,#1c5575 50%,#061b30);
+  box-shadow:12px 12px 0 #a64a4b; transform:translate(var(--px,0),var(--py,0)); transition:transform .3s;
+}
+.sports-art::before { content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 0 48%,#ffffff12 48.2% 49%,transparent 49.2%),repeating-linear-gradient(0deg,transparent 0 5px,#fff08 6px); }
+.sports-word { position:relative; z-index:1; font:900 clamp(58px,7vw,100px)/.78 "Barlow Condensed",sans-serif; letter-spacing:-.03em; color:#e5edef; text-shadow:5px 6px #061d32; }
+.sports-art small { position:relative; z-index:1; margin-top:28px; color:#b8cdd4; font:700 9px "Barlow Condensed",sans-serif; letter-spacing:.2em; }
+.sports-copy { align-self:center; padding:85px clamp(35px,7vw,105px); }
+.sports-copy h2 { margin:0 0 25px; color:var(--navy); font:800 clamp(32px,4vw,49px)/1.55 "Shippori Mincho",serif; }
+.sports-copy h2 em { color:#a64a4b; font-style:normal; }
+.sports-copy > p:not(.eyebrow) { color:#536d79; font-size:14px; line-height:2.5; }
+.sports-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:30px; }
+.sports-tags span { padding:7px 10px; border:1px solid #9bb0b8; color:#365b70; font:700 9px "Barlow Condensed",sans-serif; letter-spacing:.12em; }
+
+/* first visit */
+.welcome-section { position:relative; overflow:hidden; padding:120px 36px; color:white; background:#071f37; }
+.welcome-section::before { content:""; position:absolute; inset:0; opacity:.28; background:radial-gradient(ellipse at 15% 80%,#1a5576,transparent 42%),linear-gradient(120deg,transparent 50%,#ffffff08 50.2%); }
+.welcome-inner { position:relative; z-index:1; max-width:var(--max); margin:auto; display:grid; grid-template-columns:1fr .9fr; gap:90px; align-items:center; }
+.welcome-copy h2 { margin:0 0 25px; font:800 clamp(32px,4vw,48px)/1.6 "Shippori Mincho",serif; }
+.welcome-copy h2 em { color:#a9c3cc; font-style:normal; }
+.welcome-copy > p:not(.eyebrow) { color:#c2d3d9; font-size:14px; line-height:2.45; }
+.welcome-copy .welcome-lead { margin:0 0 5px; color:#fff; font-size:22px; font-weight:900; }
+.welcome-link { display:inline-flex; gap:32px; align-items:center; margin-top:25px; padding:13px 20px; border:1px solid #ffffff7a; color:white; font:800 11px "Barlow Condensed",sans-serif; letter-spacing:.18em; transition:.25s; }
+.welcome-link:hover { background:var(--red); border-color:var(--red); transform:translateX(5px); }
+.welcome-link span { font-size:18px; }
+.walkin-panel {
+  position:relative; min-height:420px; padding:42px; display:flex; flex-direction:column; justify-content:center; overflow:hidden;
+  color:#f4f6f2; border:1px solid #ffffff5c; background:linear-gradient(145deg,#1d5270,#092a47 70%);
+  box-shadow:12px 12px 0 #a64a4b; transform:translate(var(--px,0),var(--py,0)); transition:transform .3s;
+}
+.walkin-panel::before { content:""; position:absolute; inset:13px; border:1px solid #ffffff28; pointer-events:none; }
+.walkin-top { color:#c0d2d8; font:700 10px "Barlow Condensed",sans-serif; letter-spacing:.2em; }
+.walkin-panel > strong { position:relative; z-index:1; margin:12px 0 16px; font:900 clamp(70px,9vw,112px)/.76 "Barlow Condensed",sans-serif; letter-spacing:-.03em; }
+.walkin-panel > strong em { color:#c77a78; font-style:normal; }
+.walkin-rule { width:100%; height:1px; margin:10px 0 18px; background:#ffffff55; }
+.walkin-panel > b { font-size:15px; }
+.walkin-panel > small { margin-top:5px; color:#c4d5da; font-size:11px; }
+.walkin-seal { position:absolute; right:27px; bottom:24px; width:68px; height:68px; display:grid; place-content:center; border:1px solid #ffffff75; border-radius:50%; color:#d3e1e4; text-align:center; font:800 12px/.95 "Barlow Condensed",sans-serif; transform:rotate(-12deg); }
+
+/* message */
+.message-section { padding:120px 30px; text-align:center; background:#e9eeeb; }
+.message-inner { max-width:850px; margin:auto; }
+.message-mark { height:65px; margin:0; color:#a8bdc5; font:900 110px/.9 Georgia,serif; }
+.message-inner h2 { margin:0 0 25px; color:var(--navy); font:800 clamp(30px,4vw,46px)/1.7 "Shippori Mincho",serif; }
+.message-inner > p:not(.eyebrow,.message-mark) { color:#5c737d; font-size:13px; line-height:2.5; }
+.message-sign { display:inline-block; margin-top:30px; padding-top:15px; border-top:1px solid #a9bbc1; color:#a34d4d; font:800 10px "Barlow Condensed",sans-serif; letter-spacing:.2em; }
+
+/* access */
+.access-section { color:white; background:linear-gradient(145deg,#0a3453,#061d34); }
+.access-inner { padding-top:110px; padding-bottom:110px; }
+.access-panel { display:grid; grid-template-columns:.85fr 1.15fr; max-width:960px; margin:auto; background:#eef1ed; color:var(--ink); box-shadow:12px 12px 0 #a64a4b; }
+.access-name { padding:45px; display:flex; flex-direction:column; justify-content:center; color:white; background:#164b6b; }
+.access-name span { color:#b9cdd4; font:800 11px "Barlow Condensed",sans-serif; letter-spacing:.2em; }
+.access-name h3 { margin:12px 0 0; font:800 34px "Shippori Mincho",serif; }
+.access-name p { color:#d1dfe2; font-size:12px; }
+.access-details { padding:30px 40px; }
+.access-details > div { display:grid; grid-template-columns:100px 1fr; gap:15px; padding:17px 0; border-bottom:1px solid #cbd7d8; }
+.access-details dt { color:var(--red); font:800 11px "Barlow Condensed",sans-serif; letter-spacing:.16em; }
+.access-details dd { margin:0; color:#365568; font-size:13px; font-weight:600; }
+.access-note { margin:20px 0 0; color:#a34d4d; font-size:12px; font-weight:800; }
+.access-placeholder { margin:25px 0 0; color:#9fb8c4; text-align:center; font-size:11px; }
+
+/* footer */
+.site-footer { padding:60px 20px 32px; text-align:center; color:white; background:#031728; border-top:5px solid #a64a4b; }
+.footer-brand { font:800 30px "Shippori Mincho",serif; letter-spacing:.14em; }
+.site-footer p { margin:8px 0 24px; color:#a9c2cb; font:700 11px "Barlow Condensed",sans-serif; letter-spacing:.23em; }
+.site-footer small { color:#819ba7; font:10px "Barlow Condensed",sans-serif; letter-spacing:.13em; }
+.back-to-top {
+  position:fixed; right:22px; bottom:22px; z-index:30; width:47px; height:47px; display:grid; place-items:center;
+  color:white; background:#a64a4b; border:1px solid white; box-shadow:4px 4px 0 #06243d;
+  font-size:21px; opacity:0; visibility:hidden; transform:translateY(12px); transition:.3s;
+}
+.back-to-top.is-visible { opacity:1; visibility:visible; transform:translateY(0); }
+
+/* reveal motion */
+.reveal { opacity:0; transform:translateY(34px); transition:opacity .8s ease var(--reveal-delay,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms); }
+.reveal.is-visible { opacity:1; transform:translateY(0); }
+
+@keyframes ticker { to { transform:translateX(-50%); } }
+@keyframes cueLine { 0%,100% { transform:scaleX(.35); opacity:.45; } 50% { transform:scaleX(1); opacity:1; } }
+
+@media (max-width: 980px) {
+  .care-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .about-layout { gap:42px; }
+  .welcome-inner { gap:45px; }
+  .sports-copy { padding-left:50px; padding-right:50px; }
+}
+@media (max-width: 700px) {
+  html { scroll-padding-top:72px; }
+  .header-inner { height:72px; padding:0 18px; }
+  .brand-ja { font-size:21px; }
+  .menu-toggle { display:flex; width:43px; height:43px; flex-direction:column; justify-content:center; align-items:center; gap:6px; border:1px solid #ffffff70; background:transparent; }
+  .menu-toggle span { width:19px; height:2px; background:#d0dfe2; transition:.25s; }
+  .menu-toggle.is-active span:first-child { transform:translateY(4px) rotate(45deg); }
+  .menu-toggle.is-active span:last-child { transform:translateY(-4px) rotate(-45deg); }
+  .header-nav { display:none; position:absolute; top:72px; left:0; right:0; padding:8px 24px 20px; flex-direction:column; align-items:stretch; gap:0; background:#041a2d; border-bottom:3px solid var(--red); }
+  .header-nav.is-open { display:flex; }
+  .header-nav a { padding:13px 0; border-bottom:1px solid #ffffff22; }
+  .hero { min-height:690px; }
+  .hero-inner { padding:90px 7% 145px; }
+  .hero h1 { font-size:clamp(67px,17vw,105px); }
+  .hero-pre { margin-top:36px; font-size:13px; }
+  .hero-copy { font-size:14px; }
+  .hero-stamp { right:7%; bottom:13%; width:105px; height:105px; }
+  .hero-stamp b { font-size:25px; }
+  .hero-side-note { right:3%; top:28%; font-size:8px; }
+  .hero-bottom { padding:10px 4%; font-size:8px; }
+  .hero-bottom span:last-child { display:none; }
+  .scroll-cue { right:5%; bottom:58px; }
+  .sun-disc { width:75vw; right:-15%; top:15%; }
+  .ticker-track { font-size:16px; }
+  .section { padding:82px 20px; }
+  .section-heading { margin-bottom:42px; }
+  .section-heading h2 { font-size:26px; line-height:1.7; }
+  .sp-only { display:block; }
+  .about-layout { grid-template-columns:1fr; gap:35px; }
+  .about-art { min-height:300px; padding:28px; }
+  .art-word { font-size:90px; }
+  .art-line { left:28px; bottom:30px; }
+  .lead { font-size:22px; }
+  .side-number { top:-35px; font-size:85px; }
+  .care-bg-type { top:30px; font-size:100px; }
+  .care-grid { grid-template-columns:1fr 1fr; gap:10px; }
+  .care-card { min-height:270px; padding:20px 15px; }
+  .care-card h3 { font-size:17px; }
+  .care-card > p:last-child { font-size:11px; }
+  .care-support-note { padding:14px 15px; font-size:11px; }
+  .sports-section { grid-template-columns:1fr; }
+  .sports-visual { min-height:350px; padding:25px; }
+  .sports-art { min-height:300px; padding:28px; }
+  .sports-word { font-size:75px; }
+  .sports-copy { padding:55px 25px 65px; }
+  .sports-copy h2 { font-size:32px; }
+  .welcome-section { padding:80px 20px; }
+  .welcome-inner { grid-template-columns:1fr; gap:42px; }
+  .welcome-copy h2 { font-size:31px; }
+  .walkin-panel { min-height:340px; padding:30px; }
+  .walkin-panel > strong { font-size:82px; }
+  .message-section { padding:85px 22px; }
+  .message-inner h2 { font-size:28px; }
+  .message-inner > p:not(.eyebrow,.message-mark) br { display:none; }
+  .access-inner { padding-top:80px; padding-bottom:80px; }
+  .access-panel { grid-template-columns:1fr; }
+  .access-name { padding:28px; }
+  .access-name h3 { font-size:28px; }
+  .access-details { padding:18px 24px 25px; }
+  .access-details > div { grid-template-columns:75px 1fr; gap:10px; }
+  .access-details dd { font-size:12px; overflow-wrap:anywhere; }
+}
+@media (max-width: 390px) {
+  .care-grid { grid-template-columns:1fr; }
+  .care-card { min-height:220px; }
+  .hero-stamp { width:88px; height:88px; right:5%; }
+  .hero-stamp b { font-size:21px; }
+  .hero-stamp span { font-size:9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  .reveal { opacity:1; transform:none; }
+}
+
+
+/* =========================================
+   REAL CLINIC PHOTOGRAPHS
+   ========================================= */
+.photo-frame { padding:0; background:#082844; }
+.photo-frame::before { z-index:1; opacity:1; background:linear-gradient(0deg,rgba(3,20,36,.78),transparent 58%); }
+.photo-frame::after { z-index:1; pointer-events:none; }
+.photo-frame > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
+.photo-overlay-word { position:absolute; z-index:2; left:38px; bottom:60px; color:#f1f5f4; font:900 clamp(64px,9vw,118px)/.8 "Barlow Condensed",sans-serif; letter-spacing:-.04em; text-shadow:4px 5px #09263d; }
+.photo-overlay-caption { position:absolute; z-index:2; left:43px; bottom:38px; color:#d7e5e9; font:700 10px "Barlow Condensed",sans-serif; letter-spacing:.2em; }
+
+.equipment-gallery { margin-top:58px; }
+.equipment-heading { margin-bottom:22px; }
+.equipment-heading .eyebrow { margin-bottom:5px; color:#d18a87; }
+.equipment-heading h3 { margin:0; color:#fff; font:800 clamp(23px,3vw,32px) "Shippori Mincho",serif; }
+.equipment-heading > p:last-child { margin:8px 0 0; color:#c5d7de; font-size:13px; }
+.equipment-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.equipment-card, .facility-card { min-width:0; margin:0; overflow:hidden; background:#f0f2ee; box-shadow:7px 8px 0 rgba(0,0,0,.16); }
+.equipment-card img { display:block; width:100%; height:245px; object-fit:cover; object-position:center; }
+.equipment-card figcaption, .facility-card figcaption { display:flex; flex-direction:column; gap:5px; padding:16px 17px 18px; }
+.equipment-card figcaption strong, .facility-card figcaption strong { color:#12364f; font:800 16px "Shippori Mincho",serif; }
+.equipment-card figcaption span, .facility-card figcaption span { color:#5d7078; font-size:11px; line-height:1.9; }
+
+.sports-photo { padding:0; background:#092844; }
+.sports-photo::before { z-index:1; content:""; position:absolute; inset:0; background:linear-gradient(0deg,rgba(3,20,36,.6),transparent 52%); pointer-events:none; }
+.sports-photo > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 25%; }
+.sports-photo-label { position:absolute; z-index:2; left:24px; bottom:24px; padding:9px 13px; color:white; background:#082844d9; border-left:3px solid #b84c4b; font:800 11px "Barlow Condensed",sans-serif; letter-spacing:.16em; }
+
+.facility-section { padding:115px 36px 125px; background:#e8eeeb; }
+.facility-inner { max-width:var(--max); margin:auto; }
+.facility-section .section-heading { margin-bottom:48px; }
+.facility-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.facility-card img { display:block; width:100%; height:350px; object-fit:cover; object-position:center; }
+.facility-card figcaption { padding:19px 22px 21px; }
+
+@media (max-width:980px) {
+  .equipment-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .equipment-card img { height:260px; }
+  .facility-card img { height:290px; }
+}
+@media (max-width:700px) {
+  .photo-overlay-word { left:24px; bottom:50px; font-size:86px; }
+  .photo-overlay-caption { left:28px; bottom:29px; font-size:8px; }
+  .equipment-gallery { margin-top:42px; }
+  .equipment-grid { grid-template-columns:1fr 1fr; gap:10px; }
+  .equipment-card img { height:190px; }
+  .equipment-card figcaption { padding:12px 12px 14px; }
+  .equipment-card figcaption strong { font-size:14px; }
+  .equipment-card figcaption span { font-size:10px; }
+  .sports-photo-label { left:15px; bottom:15px; font-size:9px; }
+  .facility-section { padding:80px 20px 88px; }
+  .facility-grid { grid-template-columns:1fr; gap:18px; }
+  .facility-card img { height:250px; }
+}
+@media (max-width:390px) {
+  .equipment-grid { grid-template-columns:1fr; }
+  .equipment-card img { height:230px; }
+}
