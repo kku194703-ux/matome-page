@@ -769,42 +769,49 @@
 }
 </style>
 
-<script>
-const key = "visitCount";
-const count = Number(localStorage.getItem(key) || 0) + 1;
-
-localStorage.setItem(key, count);
-
-document.getElementById("count").textContent =
-    String(count).padStart(6, "0");
-</script>
-   
-
-
-<script src="まとめページ.js"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-    const menuToggle = document.querySelector(".menu-toggle");
-    const headerNav = document.querySelector(".header-nav");
 
-    if (!menuToggle || !headerNav) return;
-
-    menuToggle.addEventListener("click", function () {
-        headerNav.classList.toggle("active");
-    });
-});
-</script>
-    
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
     const params = new URLSearchParams(window.location.search);
 
-    // ROLL ROCKのiframeから開かれた場合だけ、丸いボタンを依頼フォームに変更
     if (params.get("from") === "rollrock") {
+
+        // メインビジュアルをROLL ROCK専用デザインに変更
+        const hero = document.querySelector(".hero");
         const circle = document.querySelector(".benefit-circle");
 
+        if (hero) {
+            hero.classList.add("rollrock-hero");
+
+            const heroInner = hero.querySelector(".hero-inner");
+
+            if (heroInner) {
+                heroInner.innerHTML = `
+                    <p class="lead">IWAKI LOCAL GUIDE</p>
+
+                    <h1>いわき探訪！</h1>
+
+                    <div class="hero-decoration">
+                        <span></span>
+                        <span class="hero-diamond">◆</span>
+                        <span></span>
+                    </div>
+
+                    <p class="hero-description">
+                        エコカーレンタカーいわき泉店の<br>
+                        レンタカーで、町のお店へ<br>
+                        <strong>GO！</strong>
+                    </p>
+
+                    <p class="hero-sub">
+                        提携店舗に行くと、お得なサービスもあります！
+                    </p>
+                `;
+            }
+        }
+
+        // 左上の丸いボタンは従来どおり依頼フォームへ
         if (circle) {
             circle.href = "https://rollingrockin.shop/work-request/";
             circle.target = "_top";
@@ -818,5 +825,5 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-</body>
+    </body>
 </html>
