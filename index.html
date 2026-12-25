@@ -47,7 +47,7 @@
 <section class="hero">
     
 <a href="https://kku194703-ux.github.io/matome-page/iwaki_tanbo_rock_motion_lp.html"
-   class="benefit-circle"">
+   class="benefit-circle">
     <span class="benefit-en">SPECIAL BENEFITS</span>
     <strong>特典はこちら</strong>
     <span class="benefit-arrow">VIEW MORE →</span>
@@ -795,5 +795,27 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
     
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const params = new URLSearchParams(window.location.search);
+
+    // ROLL ROCKのiframeから開かれた場合だけ、丸いボタンを依頼フォームに変更
+    if (params.get("from") === "rollrock") {
+        const circle = document.querySelector(".benefit-circle");
+
+        if (circle) {
+            circle.href = "https://rollingrockin.shop/work-request/";
+            circle.target = "_top";
+            circle.innerHTML = `
+                <span class="benefit-en">WORK REQUEST</span>
+                <strong>制作・取材のご依頼</strong>
+                <span class="benefit-arrow">VIEW MORE →</span>
+            `;
+        }
+    }
+});
+</script>
+
 </body>
 </html>
