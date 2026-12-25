@@ -2071,3 +2071,86 @@ body .partner-banner .section-label {
 
 
 @media(max-width:600
+
+
+
+       
+/* ROLL ROCK専用メインビジュアル */
+.hero.rollrock-hero {
+    min-height: 506px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(ellipse at center, #30230d 0%, #100d08 48%, #050505 100%);
+    border-bottom: 1px solid #c9a45f;
+}
+
+.hero.rollrock-hero::before {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border: 1px solid #c9a45f44;
+    border-radius: 50%;
+    box-shadow: 0 0 60px #c9a45f22;
+    pointer-events: none;
+}
+
+.rollrock-hero .hero-inner {
+    position: relative;
+    z-index: 2;
+    padding: 55px 20px;
+}
+
+.rollrock-hero .lead {
+    color: #d8b46f;
+    letter-spacing: 6px;
+    font-size: 11px;
+}
+
+.rollrock-hero h1 {
+    color: #fff0c5;
+    font-family: "Yu Mincho", serif;
+    font-size: clamp(42px, 8vw, 76px);
+    letter-spacing: 5px;
+    text-shadow: 0 0 25px #c9a45f66;
+}
+
+.rollrock-hero .hero-decoration {
+    color: #d8b46f;
+}
+
+.rollrock-hero .hero-description {
+    color: #fff;
+    font-family: "Yu Mincho", serif;
+    font-size: clamp(17px, 3vw, 25px);
+    line-height: 1.9;
+}
+
+.rollrock-hero .hero-description strong {
+    color: #e5bd70;
+}
+
+.rollrock-hero .hero-sub {
+    color: #d8b46f;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .hero.rollrock-hero {
+        min-height: 430px;
+    }
+
+    .rollrock-hero .hero-inner {
+        padding: 65px 12px 35px;
+    }
+
+    .rollrock-hero h1 {
+        letter-spacing: 2px;
+    }
+}
